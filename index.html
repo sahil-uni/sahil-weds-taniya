@@ -396,7 +396,7 @@ const CFG={groom:"Sahil",bride:"Taniya",
   rsvpBy:"15 January 2027"};
 const PLACES={home:{n:"Home",s:"Groom's home, Jammu",u:"https://maps.app.goo.gl/eb2r1aguMCRMaXKEA"},baraat:{n:"Sunny Green Orchid",s:"Baraat, milni, jaimala and pheras",u:"https://www.google.com/maps/place//data=!4m2!3m1!1s0x391e9dfbf4bc575f:0xe8a06e37ea00ce0b"},reception:{n:"The Kangra Fort",s:"Reception dinner",u:"https://maps.app.goo.gl/NZ541oDmdAypymnw6"}};
 const events=[
-  {d:7,wk:"Sun",pl:"home",n:"Satsang",song:"songs/satsang.mp3", img:"ganesha.webp",h:"सत्संग",c:"#d9a530",tune:"satsang",tn:"Bhajan of light",
+  {d:7,wk:"Sun",pl:"home",n:"Satsang",song:"songs/satsang.mp3",img:"ganesha.webp",h:"सत्संग",c:"#d9a530",tune:"satsang",tn:"Bhajan of light",
    one:"A peaceful evening of bhajans and blessings to begin the celebrations.",
    about:"We begin with gratitude. Family and friends gather for satsang: devotional songs, prayers and the blessings of our elders, followed by prasad together.",
    exp:["Bhajans and kirtan with the family","Blessings from elders for Sahil","Prasad and langar-style dinner"],
@@ -411,7 +411,7 @@ const events=[
    about:"Once the shagun is done, the night begins. A DJ, a bar, good food and the friends and cousins who have waited all year for this party.",
    exp:["DJ and dance floor","Cocktails, mocktails and live counters","Surprise performances by the groom's gang"],
    dress:{sw:[["#111111","Black"],["#1d2a5a","Midnight blue"],["#c0c4cc","Silver"],["#6a1b9a","Deep plum"]],tip:"Glam and Indo-western: sequins, shimmer, suits and cocktail gowns. Dark and metallic shades shine at night."}},
-  {d:14,wk:"Sun",pl:"home",n:"Mehndi",song:"songs/mehndi.mp3", h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
+  {d:14,wk:"Sun",pl:"home",n:"Mehndi",song:"songs/mehndi.mp3",h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
    one:"Henna, dholki, folk songs and a garden full of colour.",
    about:"A relaxed, colourful afternoon. Mehndi artists for everyone, dholki and folk songs sung by the aunties, and a few songs dedicated to the groom-to-be.",
    exp:["Mehndi artists for all guests","Dholki, folk songs and giddha","Chaat and street-food counters"],
@@ -575,6 +575,7 @@ const TUNES={
   reception:{bpm:84,voice:"piano",drum:"K.......S.......",bass:[48,43,45,41],mel:[76,-1,79,-1,84,-1,83,79,77,-1,76,-1,74,-1,72,-1]}
 };
 let ac=null,master=null,timer=null,cur=null,step=0,drones=[],musicOn=true;
+let songEl=null; /* plays an MP3 when an event has song:"songs/xxx.mp3" */
 const mf=n=>440*2**((n-69)/12);
 const tone=(t,n,dur,type,vol,o={})=>{const os=ac.createOscillator(),g=ac.createGain();os.type=type;os.frequency.value=mf(n);let node=os;
   if(o.lp){const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=o.lp;os.connect(f);node=f;}
@@ -592,9 +593,12 @@ const VOICE={bell:(t,n,d)=>{tone(t,n,d*3,"sine",.25,{a:.005});tone(t,n+12,d*1.5,
   brass:(t,n,d)=>tone(t,n,d,"sawtooth",.12,{a:.02,lp:3000,vib:3}),
   piano:(t,n,d)=>{tone(t,n,d*4,"triangle",.22,{a:.005});tone(t,n+12,d*2,"sine",.05,{a:.005});}};
 const DRUM={B:t=>kick(t,120,65,.8),K:t=>kick(t,150,48,.9),t:t=>noise(t,.08,2400,.3),S:t=>noise(t,.15,1500,.3),h:t=>noise(t,.04,8000,.12,"highpass")};
-const stopTune=()=>{if(timer){clearInterval(timer);timer=null;}drones.forEach(o=>{try{o.stop()}catch(_){}});drones=[];
+const stopTune=()=>{if(songEl){songEl.pause();songEl=null;}if(timer){clearInterval(timer);timer=null;}drones.forEach(o=>{try{o.stop()}catch(_){}});drones=[];
   document.querySelectorAll(".stop").forEach(el=>el.classList.remove("playing"));document.querySelectorAll(".mini").forEach(b=>b.textContent="Play");cur=null;};
-const playTune=i=>{try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination);}ac.resume();}catch(_){return;}
+const playTune=i=>{
+  if(events[i].song){stopTune();cur=i;songEl=new Audio(events[i].song);songEl.loop=true;songEl.volume=.8;
+    songEl.onerror=()=>{const s=events[i].song;events[i].song=null;if(cur===i)playTune(i);events[i].song=s;};songEl.play().catch(()=>{});const el=$("ev-"+i);el.classList.add("playing");el.querySelector(".mini").textContent="Pause";return;}
+try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination);}ac.resume();}catch(_){return;}
   stopTune();const T=TUNES[events[i].tune],s16=60/T.bpm/4;cur=i;step=0;
   (T.drone||[]).forEach(n=>{const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o.frequency.value=mf(n);f.type="lowpass";f.frequency.value=700;
     g.gain.value=.035;o.connect(f);f.connect(g);g.connect(master);o.start();drones.push(o);});
