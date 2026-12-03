@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sahil weds Taniya</title>
+<title>Sahil weds Saanvi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Yatra+One&family=Rozha+One&family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
@@ -30,13 +30,13 @@ header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-
 padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
 .mono{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);overflow:hidden;background:#fff;flex:none;display:block}
 .mono img{width:100%;height:100%;object-fit:cover;transform:scale(1.35);transform-origin:50% 52%}
-nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
-nav a,nav button{color:var(--head);text-decoration:none;padding:10px 12px;border-radius:999px;font:600 15px Mukta,sans-serif;background:none;border:0;cursor:pointer;min-height:44px}
-nav a:hover,nav button:hover,nav a:focus-visible,nav button:focus-visible{background:var(--tint);outline:none}
-nav .cta{background:var(--pea);color:#fff}
-nav .dhol{border:1.5px solid var(--gold);color:var(--kes2)}
-nav .dhol.on{background:var(--gold);color:#2a1d00}
-@media(max-width:760px){nav a:not(.cta){display:none}}
+header nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+header nav a,header nav button{color:var(--head);text-decoration:none;padding:10px 12px;border-radius:999px;font:600 15px Mukta,sans-serif;background:none;border:0;cursor:pointer;min-height:44px}
+header nav a:hover,header nav button:hover,header nav a:focus-visible,header nav button:focus-visible{background:var(--tint);outline:none}
+header nav .cta{background:var(--pea);color:#fff}
+header nav .dhol{border:1.5px solid var(--gold);color:var(--kes2)}
+header nav .dhol.on{background:var(--gold);color:#2a1d00}
+@media(max-width:760px){header nav a:not(.cta){display:none}}
 /* hero */
 .hero{position:relative;background:radial-gradient(circle at 12% 18%,rgba(217,112,138,.16),transparent 38%),radial-gradient(circle at 88% 28%,rgba(91,122,62,.18),transparent 40%),radial-gradient(ellipse at 50% 105%,rgba(201,162,74,.25),transparent 55%),var(--bg);color:var(--ink);
 text-align:center;padding:40px max(5vw,16px) 64px;overflow:hidden;min-height:min(88vh,760px);display:grid;place-items:center}
@@ -265,9 +265,9 @@ h2{color:var(--head)}
 h2::after{content:"";display:block;width:120px;height:12px;margin:14px auto 0;
 background:radial-gradient(circle,var(--pink) 4px,transparent 5px) 0 0/24px 12px,radial-gradient(circle,var(--gold) 4px,transparent 5px) 12px 0/24px 12px}
 header{background:color-mix(in srgb,#fffaf0 88%,transparent);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--pink),var(--gold),var(--green),var(--blue)) 1}
-nav a,nav button{color:var(--blue2)}
-nav .cta{background:var(--pink);color:#fff;box-shadow:0 6px 16px -8px var(--pink)}
-nav .dhol{border:2px solid var(--blue);color:var(--blue)}nav .dhol.on{background:var(--blue);color:#fff}
+header nav a,header nav button{color:var(--blue2)}
+header nav .cta{background:var(--pink);color:#fff;box-shadow:0 6px 16px -8px var(--pink)}
+header nav .dhol{border:2px solid var(--blue);color:var(--blue)}header nav .dhol.on{background:var(--blue);color:#fff}
 .hero{background:radial-gradient(circle at 10% 15%,rgba(224,96,126,.28),transparent 32%),radial-gradient(circle at 92% 20%,rgba(31,95,174,.2),transparent 32%),radial-gradient(circle at 85% 90%,rgba(95,154,60,.22),transparent 30%),radial-gradient(circle at 12% 88%,rgba(217,165,48,.28),transparent 30%),var(--bg)}
 .hero h1{color:var(--blue2)}.hero h1 .w{color:var(--pink)}
 .dear{color:var(--pink2);font-weight:600}.from{color:var(--green)}
@@ -303,41 +303,167 @@ nav .dhol{border:2px solid var(--blue);color:var(--blue)}nav .dhol.on{background
 footer{background:linear-gradient(120deg,var(--blue2),var(--blue));color:#fff}
 footer h2::after{background:radial-gradient(circle,#fff 4px,transparent 5px) 0 0/24px 12px,radial-gradient(circle,var(--gold) 4px,transparent 5px) 12px 0/24px 12px}
 @media(prefers-reduced-motion:reduce){.floaty{display:none}}
+
+/* ===== easier to use: clear buttons, visible info, bigger text ===== */
+body{font-size:18px}
+:root{--soft:light-dark(#4f4a58,#d6ccbf)}
+.herocta{margin-top:22px;font-size:18px;min-height:52px;padding:12px 28px}
+.hint{display:flex;align-items:center;gap:14px;max-width:760px;margin:22px auto 0;padding:14px 18px;border-radius:16px;background:#fff3d6;border:2px dashed var(--gold);color:#5a4210}
+.hint svg{width:34px;height:34px;flex:none;color:#c27a00;animation:tap 1.6s ease-in-out infinite}
+.hint p{margin:0;font-size:17px}
+@keyframes tap{50%{transform:translateY(4px) scale(.94)}}
+:root[data-theme=dark] .hint{background:#2a2414;color:#f6e3b0}
+.stop>button{grid-template-columns:76px minmax(0,1fr) auto!important;align-items:center}
+.stop .one{font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:16px;height:16px;color:var(--c);flex:none}
+.tapc{display:none}
+.vbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px 8px 20px;border-radius:999px;background:var(--c);color:#fff;font-weight:700;font-size:16px;white-space:nowrap;box-shadow:0 8px 18px -10px var(--c)}
+.vbtn .vt::before{content:attr(data-v)}
+.stop.open .vbtn .vt::before{content:attr(data-h)}
+.vbtn .chev{width:auto;height:auto;background:none;font-size:20px;line-height:1;transition:transform .3s}
+.stop.open .vbtn .chev{transform:rotate(180deg)}
+.stop.open .vbtn{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.stop>button:hover .vbtn,.stop>button:focus-visible .vbtn{filter:brightness(1.07)}
+body:not(.touched) .stop:not(.open) .vbtn{animation:nudge 2.2s ease-in-out 1s 3}
+@keyframes nudge{0%,100%{transform:none}15%{transform:scale(1.08)}30%{transform:none}}
+@media(max-width:600px){
+ .stop>button{grid-template-columns:52px minmax(0,1fr)!important;gap:10px 12px!important}
+ .vbtn{grid-column:1/-1;justify-content:center;width:100%}
+ .stop .one{font-size:15px}
+ .stop>button .date{align-self:start}
+ .meta{font-size:14px;gap:4px 12px}
+}
+@media(prefers-reduced-motion:reduce){.hint svg,.vbtn{animation:none!important}}
+
+/* ===== language switch, bigger cards, "tap here" badge ===== */
+header{gap:10px}
+.lang{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #e6dfc8}
+.lang button{border:0;background:none;min-width:44px;min-height:40px;padding:0 10px;border-radius:999px;font:700 15px Mukta,system-ui,sans-serif;color:#173f78;cursor:pointer}
+.lang button[aria-pressed=true]{background:#173f78;color:#fff}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+header nav{margin-left:0}
+.stop>button{padding:22px 24px}
+.stop h3{font-size:30px}
+.date{padding:12px 6px}.date b{font-size:34px}
+.vbtn{position:relative;min-height:54px;font-size:17px;padding:10px 20px 10px 24px}
+.taphere{display:none;position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);background:#173f78;color:#fff;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);animation:bobx 1.1s ease-in-out infinite}
+.taphere::after{content:"";position:absolute;left:100%;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:#173f78}
+@keyframes bobx{50%{transform:translate(-5px,-50%)}}
+body:not(.touched) .stop.fc .taphere{display:block}
+@media(max-width:600px){
+ header{padding:8px 12px;gap:6px}
+ .lang button{min-width:38px;padding:0 6px;font-size:14px}
+ header nav .dhol{font-size:0;width:44px;padding:0}
+ header nav .dhol::before{content:"♪";font-size:20px}
+ header nav .dhol:not(.on)::before{opacity:.45;text-decoration:line-through}
+ .stop>button{padding:18px 16px}
+ .stop h3{font-size:25px}
+ body:not(.touched) .stop.fc .vbtn{margin-top:24px}
+ .taphere{right:12px;left:auto;top:auto;bottom:calc(100% - 14px);transform:none;animation-name:boby}
+ .taphere::after{left:auto;right:22px;top:100%;margin:0;border-left-color:transparent;border-top-color:#173f78}
+ @keyframes boby{50%{transform:translateY(-4px)}}
+}
+@media(max-width:480px){header nav .cta{display:none}}
+@media(prefers-reduced-motion:reduce){.taphere{animation:none!important}}
+
+/* ===== menu (☰), language cards & popup, venue cards ===== */
+header{justify-content:space-between}
+.burger{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px 8px 14px;border:0;border-radius:999px;background:#173f78;color:#fff;font:700 17px Mukta,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 18px -10px #173f78}
+.burger:focus-visible,.xbtn:focus-visible,.lcard:focus-visible,.mnav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bars{display:grid;gap:4px}.bars i{display:block;width:22px;height:3px;border-radius:2px;background:#fff}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(23,20,15,.45);opacity:0;transition:opacity .3s}
+.scrim.on{opacity:1}
+.menu{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(380px,88vw);overflow-y:auto;background:var(--bg);padding:70px 22px 28px;box-shadow:-20px 0 40px -20px rgba(0,0,0,.4);transform:translateX(105%);transition:transform .3s ease}
+.menu.on{transform:none}
+.xbtn{position:absolute;top:14px;right:14px;width:46px;height:46px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.mnav{display:grid;gap:8px}
+.mnav a{display:block;padding:14px 18px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--head);font-weight:700;font-size:19px;text-decoration:none}
+.mnav a:hover{background:var(--tint)}
+.menu .dhol{display:block;width:100%;margin-top:14px;min-height:50px;border:2px solid var(--blue);border-radius:14px;background:none;color:var(--blue);font:700 17px Mukta,system-ui,sans-serif;cursor:pointer}
+.menu .dhol.on{background:var(--blue);color:#fff}
+.mlbl{margin:22px 0 8px;font-weight:700;color:var(--soft)}
+.langcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lcard{display:grid;justify-items:center;gap:8px;padding:12px 6px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 15px Mukta,system-ui,sans-serif;cursor:pointer}
+.lcard .flag{width:46px;height:30px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12);object-fit:cover}
+.lcard[aria-pressed=true]{border-color:var(--blue);background:#e8f0fb;color:#173f78}
+:root[data-theme=dark] .lcard[aria-pressed=true]{background:#1c2a40;color:#fff}
+.langpop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(23,20,15,.55);opacity:0;transition:opacity .3s}
+.langpop.on{opacity:1}
+.lpbox{position:relative;width:min(560px,100%);background:var(--bg);border-radius:24px;padding:34px 24px 26px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:translateY(14px) scale(.97);transition:transform .3s}
+.langpop.on .lpbox{transform:none}
+.lpbox h2{font-size:clamp(28px,5vw,38px);padding:0 44px}
+.lpsub{margin:10px 0 20px;color:var(--soft);font-size:17px}
+.langcards.big{gap:14px}
+.langcards.big .lcard{padding:20px 8px;font-size:19px;gap:12px}
+.langcards.big .flag{width:72px;height:48px}
+.langcards.big .lcard:hover{border-color:var(--blue);transform:translateY(-2px)}
+@media(max-width:420px){.langcards.big{grid-template-columns:minmax(0,1fr)}.langcards.big .lcard{grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:14px 18px}.langcards.big .flag{width:56px;height:37px}}
+.vcard{padding:22px 20px 20px}
+.vtop{display:grid;justify-items:center;text-align:center;gap:6px;margin-bottom:14px}
+.vcard ul{margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){.menu,.scrim,.langpop,.lpbox{transition:none}}
+
+.menu[hidden],.scrim[hidden],.langpop[hidden]{display:none!important}
+.vboxes{align-items:stretch}
+.vcard{display:flex;flex-direction:column}
+.vcard .vn{flex:1}
 </style>
 </head>
 <body>
 <header>
   <a class="mono" href="#home" aria-label="Back to top"><img src="logo.webp" alt=""></a>
-  <nav>
-    <a href="#baraat">The baraat</a><a href="#gang">Groom's gang</a><a href="#venue">Venue</a>
-    <button class="dhol on" id="dhol" aria-pressed="true">Music: on</button>
-    <a class="cta" href="#blessings">Send blessings</a>
-  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="menu">Menu</span></button>
 </header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="menu" id="menu" aria-label="Menu" hidden>
+  <button class="xbtn" id="mclose" type="button" aria-label="Close">×</button>
+  <nav class="mnav">
+    <a href="#baraat" data-i18n="nav_events">Events</a>
+    <a href="#gang" data-i18n="nav_gang">Groom's gang</a>
+    <a href="#venue" data-i18n="venue_title">Where to find us</a>
+    <a href="#blessings" data-i18n="nav_bless">Send blessings</a>
+  </nav>
+  <button class="dhol on" id="dhol" type="button" aria-pressed="true">Music: on</button>
+  <p class="mlbl" data-i18n="lang_lbl">Language</p>
+  <div class="langcards"><button type="button" class="lcard" data-l="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukca"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukca)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></button><button type="button" class="lcard" data-l="hi"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="13.4" fill="#FF9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.2"/><circle cx="30" cy="20" r="1" fill="#000080"/><g stroke="#000080" stroke-width=".5"><line x1="30" y1="20" x2="35.00" y2="20.00"/><line x1="30" y1="20" x2="34.83" y2="21.29"/><line x1="30" y1="20" x2="34.33" y2="22.50"/><line x1="30" y1="20" x2="33.54" y2="23.54"/><line x1="30" y1="20" x2="32.50" y2="24.33"/><line x1="30" y1="20" x2="31.29" y2="24.83"/><line x1="30" y1="20" x2="30.00" y2="25.00"/><line x1="30" y1="20" x2="28.71" y2="24.83"/><line x1="30" y1="20" x2="27.50" y2="24.33"/><line x1="30" y1="20" x2="26.46" y2="23.54"/><line x1="30" y1="20" x2="25.67" y2="22.50"/><line x1="30" y1="20" x2="25.17" y2="21.29"/><line x1="30" y1="20" x2="25.00" y2="20.00"/><line x1="30" y1="20" x2="25.17" y2="18.71"/><line x1="30" y1="20" x2="25.67" y2="17.50"/><line x1="30" y1="20" x2="26.46" y2="16.46"/><line x1="30" y1="20" x2="27.50" y2="15.67"/><line x1="30" y1="20" x2="28.71" y2="15.17"/><line x1="30" y1="20" x2="30.00" y2="15.00"/><line x1="30" y1="20" x2="31.29" y2="15.17"/><line x1="30" y1="20" x2="32.50" y2="15.67"/><line x1="30" y1="20" x2="33.54" y2="16.46"/><line x1="30" y1="20" x2="34.33" y2="17.50"/><line x1="30" y1="20" x2="34.83" y2="18.71"/></g></svg><span>हिन्दी</span></button><button type="button" class="lcard" data-l="de"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></button></div>
+</aside>
+<div class="langpop" id="langpop" role="dialog" aria-modal="true" aria-labelledby="lpT" hidden>
+  <div class="lpbox">
+    <button class="xbtn" id="lpX" type="button" aria-label="Close">×</button>
+    <h2 id="lpT">Choose your language</h2>
+    <p class="lpsub">भाषा चुनें · Sprache wählen</p>
+    <div class="langcards big"><button type="button" class="lcard" data-l="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukcb"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukcb)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></button><button type="button" class="lcard" data-l="hi"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="13.4" fill="#FF9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.2"/><circle cx="30" cy="20" r="1" fill="#000080"/><g stroke="#000080" stroke-width=".5"><line x1="30" y1="20" x2="35.00" y2="20.00"/><line x1="30" y1="20" x2="34.83" y2="21.29"/><line x1="30" y1="20" x2="34.33" y2="22.50"/><line x1="30" y1="20" x2="33.54" y2="23.54"/><line x1="30" y1="20" x2="32.50" y2="24.33"/><line x1="30" y1="20" x2="31.29" y2="24.83"/><line x1="30" y1="20" x2="30.00" y2="25.00"/><line x1="30" y1="20" x2="28.71" y2="24.83"/><line x1="30" y1="20" x2="27.50" y2="24.33"/><line x1="30" y1="20" x2="26.46" y2="23.54"/><line x1="30" y1="20" x2="25.67" y2="22.50"/><line x1="30" y1="20" x2="25.17" y2="21.29"/><line x1="30" y1="20" x2="25.00" y2="20.00"/><line x1="30" y1="20" x2="25.17" y2="18.71"/><line x1="30" y1="20" x2="25.67" y2="17.50"/><line x1="30" y1="20" x2="26.46" y2="16.46"/><line x1="30" y1="20" x2="27.50" y2="15.67"/><line x1="30" y1="20" x2="28.71" y2="15.17"/><line x1="30" y1="20" x2="30.00" y2="15.00"/><line x1="30" y1="20" x2="31.29" y2="15.17"/><line x1="30" y1="20" x2="32.50" y2="15.67"/><line x1="30" y1="20" x2="33.54" y2="16.46"/><line x1="30" y1="20" x2="34.33" y2="17.50"/><line x1="30" y1="20" x2="34.83" y2="18.71"/></g></svg><span>हिन्दी</span></button><button type="button" class="lcard" data-l="de"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></button></div>
+  </div>
+</div>
 
 <section class="hero" id="home">
   <div class="floaty" id="floaty" aria-hidden="true"></div>
   <div class="inner">
-    <img class="logo" src="logo.webp" alt="Sahil and Taniya monogram: S and T with a lotus, a chhatri and a peacock">
+    <img class="logo" src="logo.webp" alt="Sahil and Saanvi monogram with a lotus, a chhatri and a peacock">
     <p class="dear" id="dear"></p>
     <p class="from">वर पक्ष की ओर से सादर आमंत्रण</p>
-    <h1><span id="g">Sahil</span><span class="w">संग</span><span id="b">Taniya</span></h1>
-    <p class="sub">The groom's family invites you to ride with the baraat · <b id="heroDate">16 February 2027</b></p>
+    <h1><span id="g">Sahil</span><span class="w">संग</span><span id="b">Saanvi</span></h1>
+    <p class="sub"><span data-i18n="sub">The groom's family invites you to ride with the baraat · </span><b id="heroDate">16 February 2027</b></p>
     <div class="count" aria-label="Countdown to the baraat">
-      <div><b id="cd">0</b><span>days</span></div><div><b id="ch">00</b><span>hours</span></div>
-      <div><b id="cm">00</b><span>mins</span></div><div><b id="cs">00</b><span>secs</span></div>
+      <div><b id="cd">0</b><span data-i18n="days">days</span></div><div><b id="ch">00</b><span data-i18n="hours">hours</span></div>
+      <div><b id="cm">00</b><span data-i18n="mins">mins</span></div><div><b id="cs">00</b><span data-i18n="secs">secs</span></div>
     </div>
+    <a class="btn kes herocta" href="#baraat"><span data-i18n="cta">See all 7 celebrations</span> <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
 <section class="wishes" aria-label="Recent wishes">
-  <div class="wl"><span class="hi">शुभकामनाएँ</span> Recent wishes</div>
+  <div class="wl"><span class="hi">शुभकामनाएँ</span> <span data-i18n="wishes_lbl">Recent wishes</span></div>
   <div class="wv" id="wv"><div class="wt" id="wt"></div></div>
 </section>
 
 <section class="band" id="baraat">
   <div class="wrap">
-    <div class="center"><h2>Ride along with the baraat</h2><p class="lead">Tap any celebration to open its details. Each one plays its own tune, and the groom rides his ghodi along with you.</p></div>
+    <div class="center"><h2 data-i18n="sec_title">The celebrations</h2><p class="lead" data-i18n="sec_lead">Seven celebrations from 7 to 18 February. The groom rides along with you as you scroll.</p></div>
+    <div class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V15c0 3.3-2.7 6-6 6h-1.2c-1.7 0-3.3-.7-4.4-2l-3.3-3.8a1.5 1.5 0 0 1 2.2-2L9 15V11z" fill="currentColor"/></svg>
+    <p data-i18n-html="hint"><b>Tap any card below</b> to see the time, place, directions and what to wear.</p></div>
     <div class="road" id="road">
       <div class="lane"><div class="rider" id="rider"><img src="groom.webp" alt="The groom on his ghodi"></div></div>
       <div id="stops"></div>
@@ -347,36 +473,36 @@ footer h2::after{background:radial-gradient(circle,#fff 4px,transparent 5px) 0 0
 
 <section class="band tintband" id="gang">
   <div class="wrap center">
-    <h2>Meet the groom's gang</h2>
-    <p class="lead">The people who'll be dancing in front of the ghodi. Find them if you need anything.</p>
+    <h2 data-i18n="gang_title">Meet the groom's gang</h2>
+    <p class="lead" data-i18n="gang_lead">The people who'll be dancing in front of the ghodi. Find them if you need anything.</p>
     <div class="gang" id="gangList"></div>
   </div>
 </section>
 
 <section class="band" id="venue">
   <div class="wrap">
-    <div class="center"><h2>Where to find us</h2><p class="lead">Three places, one big celebration. Tap a box to see what's happening there and how to get there.</p></div>
+    <div class="center"><h2 data-i18n="venue_title">Where to find us</h2><p class="lead" data-i18n="venue_lead">Three places, one big celebration. Tap a box to see what's happening there and how to get there.</p></div>
     <div class="vboxes" id="vboxes"></div>
   </div>
 </section>
 
 <section class="band" id="blessings">
   <div class="wrap center">
-    <h2>Shower your blessings</h2>
-    <p class="lead"><span class="hi">आशीर्वाद</span> Write a few words for Sahil &amp; Taniya. We'll keep every blessing and read them together after the wedding.</p>
+    <h2 data-i18n="bless_title">Shower your blessings</h2>
+    <p class="lead"><span class="hi">आशीर्वाद</span> <span data-i18n="bless_lead">Write a few words for Sahil &amp; Saanvi.</span></p>
     <form id="bForm" class="bform" novalidate>
-      <label>Your name<input id="bName" autocomplete="name"></label>
-      <label>Your blessing<textarea id="bText" rows="4" maxlength="600" placeholder="May your life together be full of love, laughter and long baraat dances…"></textarea></label>
+      <label><span data-i18n="your_name">Your name</span><input id="bName" autocomplete="name"></label>
+      <label><span data-i18n="your_bless">Your blessing</span><textarea data-i18n-ph="ph" id="bText" rows="4" maxlength="600" placeholder="May your life together be full of love, laughter and long baraat dances…"></textarea></label>
       <div class="err" id="bErr"></div>
-      <button class="btn kes" type="submit">Send my blessing ♥</button>
+      <button class="btn kes" type="submit" data-i18n="send_bless">Send my blessing ♥</button>
     </form>
     <div class="bcard" id="bCard" aria-live="polite">
       <div class="diya" aria-hidden="true"><svg viewBox="0 0 80 60"><path d="M40 4 q10 14 0 24 q-10 -10 0 -24z" fill="#ffb627"/><path d="M40 12 q5 8 0 14 q-5 -6 0 -14z" fill="#fff1b8"/><path d="M6 32 h68 q-6 24 -34 24 q-28 0 -34 -24z" fill="#c2541a"/><path d="M6 32 h68" stroke="#e0b04a" stroke-width="3"/></svg></div>
       <p class="bq" id="bQ"></p>
       <p class="bby" id="bBy"></p>
       <div class="after show">
-        <a class="btn kes" id="bWa" href="#" target="_blank" rel="noopener">Send it to the couple on WhatsApp</a>
-        <button class="btn" type="button" id="bCopy">Copy blessing</button>
+        <a class="btn kes" id="bWa" href="#" target="_blank" rel="noopener" data-i18n="wa_btn">Send it to the couple on WhatsApp</a>
+        <button class="btn" type="button" id="bCopy" data-i18n="copy">Copy blessing</button>
       </div>
     </div>
   </div>
@@ -384,14 +510,14 @@ footer h2::after{background:radial-gradient(circle,#fff 4px,transparent 5px) 0 0
 </section>
 
 <footer>
-  <h2 id="ft">Sahil &amp; Taniya</h2>
+  <h2 id="ft">Sahil &amp; Saanvi</h2>
   <p class="hi" style="font-size:22px;margin:6px 0">आपकी उपस्थिति ही हमारा आशीर्वाद है</p>
-  <p>With love from the Manhas family.</p>
+  <p data-i18n="footer">With love from the Manhas family.</p>
 </footer>
 
 <script>
 {
-const CFG={groom:"Sahil",bride:"Taniya",
+const CFG={groom:"Sahil",bride:"Saanvi",
   baraat:"2027-02-16T00:00:00+05:30",whatsapp:"",
   rsvpBy:"15 January 2027"};
 const PLACES={home:{n:"Home",s:"Groom's home, Jammu",u:"https://maps.app.goo.gl/eb2r1aguMCRMaXKEA"},baraat:{n:"Sunny Green Orchid",s:"Baraat, milni, jaimala and pheras",u:"https://www.google.com/maps/place//data=!4m2!3m1!1s0x391e9dfbf4bc575f:0xe8a06e37ea00ce0b"},reception:{n:"The Kangra Fort",s:"Reception dinner",u:"https://maps.app.goo.gl/NZ541oDmdAypymnw6"}};
@@ -402,7 +528,7 @@ const events=[
    exp:["Bhajans and kirtan with the family","Blessings from elders for Sahil","Prasad and langar-style dinner"],
    dress:{sw:[["#ffffff","White"],["#f3ead7","Ivory"],["#f6d7c3","Peach"],["#d6e8d4","Mint"]],tip:"Soft whites and gentle pastels. Simple suits, kurtas and sarees; a dupatta or scarf to cover the head is welcome."}},
   {d:12,wk:"Fri",pl:"home",n:"Shagun",img:"shagun.webp",h:"शगुन",c:"#e0607e",tune:"shagun",tn:"Shagun shehnai",
-   one:"Taniya's family comes with shagun to bless the groom.",
+   one:"Saanvi's family comes with shagun to bless the groom.",
    about:"The bride's family arrives with sweets, gifts and shagun for Sahil. The tilak is applied, the families embrace, and the wedding feels truly official.",
    exp:["Tilak and shagun ceremony","Exchange of gifts and sweets","Lunch with both families"],
    dress:{sw:[["#e85a8a","Rani pink"],["#f7b49a","Peach"],["#d9a83a","Gold"],["#9e1350","Wine"]],tip:"Festive pinks, peach and gold. Silk kurtas, anarkalis and sarees with traditional jewellery."}},
@@ -422,12 +548,12 @@ const events=[
    exp:["Ubtan and haldi applied to the groom","Traditional folk songs","Blessings and sweets"],
    dress:{sw:[["#f6c400","Haldi yellow"],["#ffe27a","Butter yellow"],["#ffffff","White"],["#f28c28","Marigold"]],tip:"Yellow and white, ideally clothes you don't mind getting a little haldi on."}},
   {d:16,wk:"Tue",pl:"baraat",n:"Baarat",song:"songs/baraat.mp3",img:"baraat.webp",noDress:true,h:"बारात",c:"#e8742c",tune:"baraat",tn:"Baarat dhol bhangra",
-   one:"Sehra, ghodi, dhol and the whole family dancing to Taniya's door.",
+   one:"Sehra, ghodi, dhol and the whole family dancing to Saanvi's door.",
    about:"The big day. The sehra is tied, safas are handed out, and Sahil mounts his ghodi. The baraat dances all the way to the venue for the milni, jaimala and pheras.",
    exp:["Sehra bandi and safas for the men","Baarat procession with dhol and band","Milni, jaimala and pheras"],
-   dress:{sw:[["#f2771c","Kesariya"],["#2b5fb3","Royal blue"],["#b0164f","Magenta"],["#0b7a66","Emerald"]],tip:"Bright jewel tones and full traditional wear: sherwanis and kurtas with safas, lehengas and heavy sarees. Please leave bridal red to Taniya."}},
+   dress:{sw:[["#f2771c","Kesariya"],["#2b5fb3","Royal blue"],["#b0164f","Magenta"],["#0b7a66","Emerald"]],tip:"Bright jewel tones and full traditional wear: sherwanis and kurtas with safas, lehengas and heavy sarees. Please leave bridal red to Saanvi."}},
   {d:18,wk:"Thu",pl:"reception",n:"Reception",song:"songs/reception.mp3",img:"reception.webp",noDress:true,h:"रिसेप्शन",c:"#8a5cc9",tune:"reception",tn:"Reception waltz",
-   one:"Dinner and dancing to welcome Taniya into the family.",
+   one:"Dinner and dancing to welcome Saanvi into the family.",
    about:"An elegant evening to welcome the newlyweds. Dinner, toasts, music and one last dance before everyone heads home.",
    exp:["Welcome of the couple","Dinner and speeches","Music and dancing"],
    dress:{sw:[["#e6c98f","Champagne"],["#c7b3e6","Lilac"],["#a9c8e8","Powder blue"],["#f4c2c2","Blush"]],tip:"Elegant pastels and metallics: gowns, sarees, bandhgalas and suits."}}
@@ -436,28 +562,42 @@ const gang=[
   {n:"Chetan Manhas",r:"Chief of the dance floor",c:"#e0607e",img:"chetan.webp"},{n:"Abhishek Manhas",r:"Shoe-guard (joota chupai defence)",c:"#1f5fae",img:"abhishek.webp"},{n:"Rajat Sharma",r:"Head of sweets & snacks",c:"#5f9a3c",img:"rajat.webp"}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I18N={"en": {"nav_events": "Events", "nav_gang": "Groom's gang", "nav_venue": "Venue", "nav_bless": "Send blessings", "music_on": "Music: on", "music_off": "Music: off", "greet": "With love, laughter & a lot of dhol", "dear": "Dear {n},", "sub": "The groom's family invites you to ride with the baraat · ", "days": "days", "hours": "hours", "mins": "mins", "secs": "secs", "cta": "See all 7 celebrations", "wishes_lbl": "Recent wishes", "wishes_empty": "Be the first to send your blessings to Sahil & Saanvi ♥", "sec_title": "The celebrations", "sec_lead": "Seven celebrations from 7 to 18 February. The groom rides along with you as you scroll.", "hint": "<b>Tap any card below</b> to see the time, place, directions and what to wear.", "view": "View details", "hide": "Hide details", "taphere": "Tap here", "date": "Date", "time": "Time", "place": "Place", "tba": "To be announced", "time_tba": "Time to be announced", "directions": "Directions", "now": "Now playing:", "pause": "Pause", "play": "Play", "cal": "+ Add to Google Calendar", "wear": "What to wear", "gang_title": "Meet the groom's gang", "gang_lead": "The people who'll be dancing in front of the ghodi. Find them if you need anything.", "venue_title": "Where to find us", "venue_lead": "Three places, one big celebration. Here's what happens where, and how to get there.", "cel1": "celebration", "celN": "celebrations", "vtap": "Tap for details", "maps": "Open in Google Maps", "home": "Home", "vnote_home": "Most of the family functions happen at home. Come early, stay late and eat well.", "vnote_baraat": "The baraat dances to this venue for the milni, jaimala and pheras. Comfortable shoes recommended: the road is long and the dhol is loud.", "vnote_reception": "An elegant evening to welcome the newlyweds.", "bless_title": "Shower your blessings", "bless_lead": "Write a few words for Sahil & Saanvi. We'll keep every blessing and read them together after the wedding.", "your_name": "Your name", "your_bless": "Your blessing", "ph": "May your life together be full of love, laughter and long baraat dances…", "send_bless": "Send my blessing ♥", "err_text": "Write a few words of blessing first.", "err_name": "Add your name so the couple knows who blessed them.", "with_love": "With love,", "wa_btn": "Send it to the couple on WhatsApp", "copy": "Copy blessing", "copied": "Copied ✓", "copy_no": "Copy not allowed here", "footer": "With love from the Manhas family.", "menu": "Menu", "lang_lbl": "Language"}, "hi": {"nav_events": "कार्यक्रम", "nav_gang": "दूल्हे की टोली", "nav_venue": "स्थान", "nav_bless": "आशीर्वाद भेजें", "music_on": "संगीत: चालू", "music_off": "संगीत: बंद", "greet": "प्यार, हँसी और ढेर सारे ढोल के साथ", "dear": "प्रिय {n},", "sub": "वर पक्ष आपको बारात में शामिल होने के लिए सादर आमंत्रित करता है · ", "days": "दिन", "hours": "घंटे", "mins": "मिनट", "secs": "सेकंड", "cta": "सभी 7 कार्यक्रम देखें", "wishes_lbl": "ताज़ा शुभकामनाएँ", "wishes_empty": "साहिल और सान्वी को सबसे पहले आशीर्वाद भेजें ♥", "sec_title": "शुभ कार्यक्रम", "sec_lead": "7 से 18 फ़रवरी तक सात कार्यक्रम। जैसे-जैसे आप नीचे जाएँगे, दूल्हा घोड़ी पर आपके साथ चलेगा।", "hint": "<b>नीचे किसी भी कार्ड पर टैप करें</b> और समय, स्थान, रास्ता और पहनावे की जानकारी देखें।", "view": "विवरण देखें", "hide": "विवरण छिपाएँ", "taphere": "यहाँ टैप करें", "date": "तारीख", "time": "समय", "place": "स्थान", "tba": "जल्द बताया जाएगा", "time_tba": "समय जल्द बताया जाएगा", "directions": "रास्ता देखें", "now": "अभी बज रहा है:", "pause": "रोकें", "play": "चलाएँ", "cal": "+ Google कैलेंडर में जोड़ें", "wear": "क्या पहनें", "gang_title": "मिलिए दूल्हे की टोली से", "gang_lead": "ये लोग घोड़ी के आगे नाचेंगे। किसी भी मदद के लिए इनसे मिलें।", "venue_title": "हमें कहाँ पाएँ", "venue_lead": "तीन जगहें, एक बड़ा उत्सव। कहाँ क्या होगा और वहाँ कैसे पहुँचें, यहाँ देखें।", "cel1": "कार्यक्रम", "celN": "कार्यक्रम", "vtap": "विवरण के लिए टैप करें", "maps": "Google Maps में खोलें", "home": "घर", "vnote_home": "ज़्यादातर पारिवारिक कार्यक्रम घर पर होंगे। जल्दी आएँ, देर तक रुकें और जी भर के खाएँ।", "vnote_baraat": "बारात नाचते हुए इसी स्थल पर मिलनी, जयमाला और फेरों के लिए पहुँचेगी। आरामदायक जूते पहनें: रास्ता लंबा है और ढोल तेज़!", "vnote_reception": "नवविवाहित जोड़े के स्वागत की एक शानदार शाम।", "bless_title": "अपना आशीर्वाद दें", "bless_lead": "साहिल और सान्वी के लिए कुछ शब्द लिखें। हम हर आशीर्वाद सँभालकर रखेंगे और शादी के बाद साथ बैठकर पढ़ेंगे।", "your_name": "आपका नाम", "your_bless": "आपका आशीर्वाद", "ph": "आपका जीवन प्यार, हँसी और खुशियों से भरा रहे…", "send_bless": "आशीर्वाद भेजें ♥", "err_text": "पहले आशीर्वाद के कुछ शब्द लिखें।", "err_name": "अपना नाम लिखें ताकि जोड़े को पता चले कि आशीर्वाद किसने भेजा।", "with_love": "प्यार सहित,", "wa_btn": "WhatsApp पर जोड़े को भेजें", "copy": "आशीर्वाद कॉपी करें", "copied": "कॉपी हो गया ✓", "copy_no": "यहाँ कॉपी नहीं हो सकता", "footer": "मन्हास परिवार की ओर से प्यार सहित।", "menu": "मेनू", "lang_lbl": "भाषा"}, "de": {"nav_events": "Feiern", "nav_gang": "Die Jungs", "nav_venue": "Orte", "nav_bless": "Glückwünsche senden", "music_on": "Musik: an", "music_off": "Musik: aus", "greet": "Mit Liebe, Lachen und viel Dhol", "dear": "Hallo {n},", "sub": "Die Familie des Bräutigams lädt Sie herzlich ein, mit der Baraat zu feiern · ", "days": "Tage", "hours": "Std.", "mins": "Min.", "secs": "Sek.", "cta": "Alle 7 Feiern ansehen", "wishes_lbl": "Neueste Glückwünsche", "wishes_empty": "Senden Sie als Erste/r Ihre Glückwünsche an Sahil & Saanvi ♥", "sec_title": "Die Feierlichkeiten", "sec_lead": "Sieben Feiern vom 7. bis 18. Februar. Beim Scrollen reitet der Bräutigam mit Ihnen mit.", "hint": "<b>Tippen Sie auf eine Karte</b>, um Uhrzeit, Ort, Wegbeschreibung und Kleidungstipps zu sehen.", "view": "Details ansehen", "hide": "Details schließen", "taphere": "Hier tippen", "date": "Datum", "time": "Uhrzeit", "place": "Ort", "tba": "Wird noch bekannt gegeben", "time_tba": "Uhrzeit folgt", "directions": "Route", "now": "Läuft gerade:", "pause": "Pause", "play": "Abspielen", "cal": "+ Zum Google Kalender hinzufügen", "wear": "Was ziehe ich an?", "gang_title": "Die Jungs des Bräutigams", "gang_lead": "Sie tanzen vor dem Pferd des Bräutigams. Bei Fragen einfach ansprechen.", "venue_title": "Hier finden Sie uns", "venue_lead": "Drei Orte, ein großes Fest. Hier sehen Sie, was wo stattfindet und wie Sie hinkommen.", "cel1": "Feier", "celN": "Feiern", "vtap": "Für Details tippen", "maps": "In Google Maps öffnen", "home": "Zuhause", "vnote_home": "Die meisten Familienfeiern finden bei uns zu Hause statt. Früh kommen, lange bleiben, gut essen.", "vnote_baraat": "Die Baraat tanzt zu diesem Ort für Milni, Jaimala und Pheras. Bequeme Schuhe empfohlen: Der Weg ist lang und der Dhol laut.", "vnote_reception": "Ein eleganter Abend für das frisch vermählte Paar.", "bless_title": "Ihre Segenswünsche", "bless_lead": "Schreiben Sie ein paar Worte für Sahil & Saanvi. Wir bewahren jeden Wunsch auf und lesen sie nach der Hochzeit gemeinsam.", "your_name": "Ihr Name", "your_bless": "Ihr Glückwunsch", "ph": "Möge euer gemeinsames Leben voller Liebe, Lachen und langer Baraat-Tänze sein…", "send_bless": "Glückwunsch senden ♥", "err_text": "Bitte schreiben Sie zuerst ein paar Worte.", "err_name": "Bitte geben Sie Ihren Namen an, damit das Paar weiß, von wem der Wunsch ist.", "with_love": "In Liebe,", "wa_btn": "Per WhatsApp an das Paar senden", "copy": "Glückwunsch kopieren", "copied": "Kopiert ✓", "copy_no": "Kopieren hier nicht möglich", "footer": "Mit Liebe, Familie Manhas.", "menu": "Menü", "lang_lbl": "Sprache"}};
+const EVT={"hi": [{"one": "भजन और आशीर्वाद की एक शांत शाम, उत्सवों की शुभ शुरुआत।", "about": "हम आभार के साथ शुरुआत करते हैं। परिवार और दोस्त सत्संग के लिए इकट्ठा होंगे: भजन, प्रार्थना और बड़ों का आशीर्वाद, फिर साथ में प्रसाद।", "exp": ["परिवार के साथ भजन और कीर्तन", "साहिल के लिए बड़ों का आशीर्वाद", "प्रसाद और लंगर जैसा भोजन"], "tip": "हल्के सफ़ेद और पेस्टल रंग। सादे सूट, कुर्ते और साड़ियाँ; सिर ढकने के लिए दुपट्टा या स्कार्फ़ ठीक रहेगा।", "sw": ["सफ़ेद", "आइवरी", "पीच", "मिंट"]}, {"one": "सान्वी का परिवार शगुन लेकर दूल्हे को आशीर्वाद देने आता है।", "about": "दुल्हन का परिवार साहिल के लिए मिठाइयाँ, उपहार और शगुन लेकर आता है। तिलक लगता है, दोनों परिवार गले मिलते हैं, और शादी सच में पक्की लगने लगती है।", "exp": ["तिलक और शगुन की रस्म", "उपहारों और मिठाइयों का आदान-प्रदान", "दोनों परिवारों के साथ दोपहर का भोजन"], "tip": "उत्सव वाले गुलाबी, पीच और सुनहरे रंग। सिल्क कुर्ते, अनारकली और साड़ियाँ, पारंपरिक गहनों के साथ।", "sw": ["रानी गुलाबी", "पीच", "सुनहरा", "वाइन"]}, {"one": "संगीत, मॉकटेल और कॉकटेल, और हफ़्ते का पहला डांस फ़्लोर।", "about": "शगुन के बाद रात शुरू होती है। डीजे, बार, बढ़िया खाना और वो दोस्त और कज़न जो पूरे साल से इस पार्टी का इंतज़ार कर रहे थे।", "exp": ["डीजे और डांस फ़्लोर", "कॉकटेल, मॉकटेल और लाइव काउंटर", "दूल्हे की टोली की सरप्राइज़ परफ़ॉर्मेंस"], "tip": "ग्लैम और इंडो-वेस्टर्न: सीक्विन, चमक, सूट और कॉकटेल गाउन। रात में गहरे और मेटैलिक रंग खूब जँचते हैं।", "sw": ["काला", "गहरा नीला", "चाँदी", "गहरा बैंगनी"]}, {"one": "मेहंदी, ढोलकी, लोकगीत और रंगों से भरा बगीचा।", "about": "एक आरामदायक, रंगीन दोपहर। सबके लिए मेहंदी, ढोलकी और आंटियों के गाए लोकगीत, और होने वाले दूल्हे के नाम कुछ गाने।", "exp": ["सभी मेहमानों के लिए मेहंदी", "ढोलकी, लोकगीत और गिद्धा", "चाट और स्ट्रीट-फ़ूड काउंटर"], "tip": "चटक हरे, सरसों पीले और फूलों वाले प्रिंट। लहंगे, शरारा और प्रिंटेड कुर्ते। हल्के कपड़े पहनें, क्योंकि मेहंदी के लिए देर तक बैठना होगा।", "sw": ["मेहंदी हरा", "तोता हरा", "सरसों पीला", "कोरल"]}, {"one": "दूल्हे के लिए उबटन और हल्दी की पारंपरिक रस्म, लोकगीतों के साथ।", "about": "एक पुरानी पारिवारिक रस्म। परिवार की महिलाएँ पारंपरिक गीत गाते हुए दूल्हे को उबटन और हल्दी लगाती हैं। खूब हँसी और ढेर सारा पीला रंग!", "exp": ["दूल्हे को उबटन और हल्दी", "पारंपरिक लोकगीत", "आशीर्वाद और मिठाइयाँ"], "tip": "पीला और सफ़ेद, ऐसे कपड़े जिन पर थोड़ी हल्दी लग जाए तो चिंता न हो।", "sw": ["हल्दी पीला", "हल्का पीला", "सफ़ेद", "गेंदा"]}, {"one": "सेहरा, घोड़ी, ढोल और पूरा परिवार नाचते हुए सान्वी के द्वार तक।", "about": "बड़ा दिन। सेहरा बँधता है, साफ़े बँटते हैं, और साहिल घोड़ी पर चढ़ते हैं। बारात नाचते-गाते मिलनी, जयमाला और फेरों के लिए स्थल तक जाती है।", "exp": ["सेहरा बंदी और पुरुषों के लिए साफ़े", "ढोल और बैंड के साथ बारात", "मिलनी, जयमाला और फेरे"]}, {"one": "सान्वी के परिवार में स्वागत के लिए डिनर और डांस।", "about": "नवविवाहित जोड़े के स्वागत की एक शानदार शाम। डिनर, शुभकामनाएँ, संगीत और घर लौटने से पहले एक आख़िरी डांस।", "exp": ["जोड़े का स्वागत", "डिनर और भाषण", "संगीत और डांस"]}], "de": [{"one": "Ein ruhiger Abend mit Bhajans und Segenswünschen zum Auftakt der Feiern.", "about": "Wir beginnen mit Dankbarkeit. Familie und Freunde kommen zum Satsang zusammen: Andachtslieder, Gebete und der Segen der Älteren, danach gemeinsames Prasad.", "exp": ["Bhajans und Kirtan mit der Familie", "Segen der Älteren für Sahil", "Prasad und Abendessen im Langar-Stil"], "tip": "Sanftes Weiß und zarte Pastelltöne. Schlichte Anzüge, Kurtas und Saris; ein Tuch oder Schal zum Bedecken des Kopfes ist willkommen.", "sw": ["Weiß", "Elfenbein", "Pfirsich", "Mint"]}, {"one": "Saanvis Familie kommt mit Shagun, um den Bräutigam zu segnen.", "about": "Die Familie der Braut bringt Süßigkeiten, Geschenke und Shagun für Sahil. Das Tilak wird aufgetragen, die Familien umarmen sich, und die Hochzeit fühlt sich offiziell an.", "exp": ["Tilak- und Shagun-Zeremonie", "Austausch von Geschenken und Süßigkeiten", "Mittagessen mit beiden Familien"], "tip": "Festliches Rosa, Pfirsich und Gold. Seiden-Kurtas, Anarkalis und Saris mit traditionellem Schmuck.", "sw": ["Pink", "Pfirsich", "Gold", "Weinrot"]}, {"one": "Musik, Mocktails und Cocktails – und die erste Tanzfläche der Woche.", "about": "Nach dem Shagun beginnt die Nacht. DJ, Bar, gutes Essen und Freunde und Cousins, die das ganze Jahr auf diese Party gewartet haben.", "exp": ["DJ und Tanzfläche", "Cocktails, Mocktails und Live-Stationen", "Überraschungsauftritte der Jungs"], "tip": "Glamourös und indo-westlich: Pailletten, Glanz, Anzüge und Cocktailkleider. Dunkle und metallische Töne strahlen am Abend.", "sw": ["Schwarz", "Nachtblau", "Silber", "Pflaume"]}, {"one": "Henna, Dholki, Volkslieder und ein Garten voller Farben.", "about": "Ein entspannter, bunter Nachmittag. Henna für alle, Dholki und Volkslieder der Tanten und ein paar Lieder für den Bräutigam.", "exp": ["Henna für alle Gäste", "Dholki, Volkslieder und Giddha", "Chaat- und Streetfood-Stände"], "tip": "Kräftiges Grün, Senfgelb und Blumenmuster. Lehengas, Sharara-Sets und bedruckte Kurtas. Leichte Stoffe, da man fürs Henna länger sitzt.", "sw": ["Henna-Grün", "Papageiengrün", "Senfgelb", "Koralle"]}, {"one": "Das traditionelle Ubtan- und Haldi-Ritual für den Bräutigam, mit Volksliedern.", "about": "Ein altes Familienritual. Die Frauen der Familie tragen dem Bräutigam Ubtan und Kurkuma (Haldi) auf und singen traditionelle Lieder. Viel Lachen und viel Gelb!", "exp": ["Ubtan und Haldi für den Bräutigam", "Traditionelle Volkslieder", "Segen und Süßigkeiten"], "tip": "Gelb und Weiß – am besten Kleidung, die ein bisschen Kurkuma abbekommen darf.", "sw": ["Kurkumagelb", "Buttergelb", "Weiß", "Ringelblume"]}, {"one": "Sehra, Pferd, Dhol und die ganze Familie tanzt bis zu Saanvis Tür.", "about": "Der große Tag. Der Sehra wird gebunden, Turbane (Safas) werden verteilt und Sahil steigt aufs Pferd. Die Baraat tanzt bis zum Festort – zu Milni, Jaimala und den Pheras.", "exp": ["Sehra Bandi und Safas für die Männer", "Baraat-Umzug mit Dhol und Band", "Milni, Jaimala und Pheras (Trauung)"]}, {"one": "Abendessen und Tanz, um Saanvi in der Familie willkommen zu heißen.", "about": "Ein eleganter Abend für das frisch vermählte Paar. Abendessen, Reden, Musik und ein letzter Tanz, bevor alle nach Hause gehen.", "exp": ["Empfang des Paares", "Abendessen und Reden", "Musik und Tanz"]}]};
+const TNT={"hi": ["प्रकाश का भजन", "शगुन शहनाई", "कॉकटेल ग्रूव", "मेहंदी ढोलकी", "सांत लोक धुन", "बारात ढोल भांगड़ा", "रिसेप्शन वॉल्ट्ज़"], "de": ["Bhajan des Lichts", "Shagun-Shehnai", "Cocktail-Groove", "Mehndi-Dholki", "Saant-Volksrhythmus", "Baraat: Dhol & Bhangra", "Empfangswalzer"]};
+const GANGT={"hi": ["डांस फ़्लोर के सरदार", "जूता चुराई से जूतों के रक्षक", "मिठाइयों और नाश्ते के प्रमुख"], "de": ["Chef der Tanzfläche", "Schuhwächter (gegen Joota Chupai)", "Chef für Süßes & Snacks"]};
+let LANG="";try{LANG=localStorage.getItem("lang")||"";}catch(_){}
+if(!I18N[LANG]){const nl=(navigator.language||"").toLowerCase();LANG=nl.startsWith("de")?"de":nl.startsWith("hi")?"hi":"en";}
+const T=k=>(I18N[LANG]&&I18N[LANG][k]!=null)?I18N[LANG][k]:I18N.en[k];
+const LOC={en:"en-GB",hi:"hi-IN",de:"de-DE"};
+const dt=d=>new Date(Date.UTC(2027,1,d,12));
+const fmt=(d,o)=>new Intl.DateTimeFormat(LOC[LANG],Object.assign({timeZone:"UTC"},o)).format(dt(d));
+const fmtShort=d=>fmt(d,{weekday:"short"})+" · "+fmt(d,{month:"short"});
+const fmtMid=d=>fmt(d,{weekday:"short",day:"numeric",month:"short"});
+const fmtLong=d=>fmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const EF=(e,i,k)=>{const t=EVT[LANG]&&EVT[LANG][i];if(t&&t[k]!=null)return t[k];if(k==="tip")return e.dress?e.dress.tip:"";if(k==="sw")return null;return e[k];};
+const PN=k=>k==="home"?T("home"):PLACES[k].n;
+
 
 /* config into page */
 $("g").textContent=CFG.groom;$("b").textContent=CFG.bride;$("ft").textContent=`${CFG.groom} & ${CFG.bride}`;
 const wd=new Date(CFG.baraat);
-$("heroDate").textContent=wd.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+$("heroDate").textContent=new Intl.DateTimeFormat(LOC[LANG],{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"}).format(wd);
 
 const ICON={home:`<svg viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="74" rx="38" ry="4" fill="#000" opacity=".08"/><path d="M16 38 L48 12 L80 38" fill="none" stroke="#c9a24a" stroke-width="5" stroke-linejoin="round"/><rect x="24" y="36" width="48" height="36" rx="3" fill="#f3ead2"/><path d="M40 72 V54 q8 -10 16 0 V72z" fill="#5b7a3e"/><circle cx="34" cy="46" r="4" fill="#e3c27a"/><circle cx="62" cy="46" r="4" fill="#e3c27a"/><path d="M20 36 q28 12 56 0" fill="none" stroke="#f3b3c2" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>`,
  baraat:`<svg viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="74" rx="38" ry="4" fill="#000" opacity=".08"/><path d="M18 72 V36 Q48 2 78 36 V72 H66 V42 Q48 20 30 42 V72z" fill="#f3ead2" stroke="#c9a24a" stroke-width="2"/><path d="M30 72 V42 Q48 20 66 42 V72z" fill="#b8601e" opacity=".85"/><g fill="#e3c27a"><circle cx="24" cy="34" r="3"/><circle cx="34" cy="22" r="3"/><circle cx="48" cy="16" r="3"/><circle cx="62" cy="22" r="3"/><circle cx="72" cy="34" r="3"/></g></svg>`,
  reception:`<svg viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="74" rx="38" ry="4" fill="#000" opacity=".08"/><line x1="48" y1="2" x2="48" y2="16" stroke="#c9a24a" stroke-width="2"/><path d="M22 22 h52 q-4 14 -26 14 q-22 0 -26 -14z" fill="#e3c27a"/><g stroke="#c9a24a" stroke-width="2"><line x1="28" y1="34" x2="28" y2="44"/><line x1="48" y1="36" x2="48" y2="48"/><line x1="68" y1="34" x2="68" y2="44"/></g><g fill="#f3b3c2"><circle cx="28" cy="47" r="4"/><circle cx="48" cy="51" r="4"/><circle cx="68" cy="47" r="4"/></g><path d="M36 72 l6 -14 h12 l6 14z" fill="#7e57c2" opacity=".7"/></svg>`};
 const VNOTE={home:"Most of the family functions happen at home. Come early, stay late and eat well.",baraat:"The baraat dances to this venue for the milni, jaimala and pheras. Comfortable shoes recommended: the road is long and the dhol is loud.",reception:"An elegant evening to welcome the newlyweds."};
 const VC={home:"#5f9a3c",baraat:"#e0607e",reception:"#1f5fae"};
-$("vboxes").innerHTML=["home","baraat","reception"].map(k=>{const P=PLACES[k],evs=events.filter(e=>e.pl===k);
-  return `<article class="vbox" style="--c:${VC[k]}"><button aria-expanded="false" aria-controls="vp-${k}">${ICON[k]}<h3><a class="vname" href="${P.u}" target="_blank" rel="noopener">${esc(P.n)}</a></h3><span class="sub">${evs.length} ${evs.length>1?"celebrations":"celebration"}</span><span class="tap">Tap for details <span>⌄</span></span></button>
-  <div class="panel" id="vp-${k}" role="region"><div><ul>${evs.map(e=>`<li><b>${esc(e.n)}</b><span>${e.wk}, ${e.d} Feb</span></li>`).join("")}</ul><p class="vn">${esc(VNOTE[k])}</p>
-  <a class="btn solid" href="${P.u}" target="_blank" rel="noopener">Open in Google Maps</a></div></div></article>`;}).join("");
-$("vboxes").addEventListener("click",e=>{if(e.target.closest(".vname"))return;const b=e.target.closest(".vbox>button");if(!b)return;const box=b.parentElement,on=!box.classList.contains("open");
-  box.classList.toggle("open",on);b.setAttribute("aria-expanded",on);});
+const renderVenues=()=>{$("vboxes").innerHTML=["home","baraat","reception"].map(k=>{const P=PLACES[k],evs=events.filter(e=>e.pl===k);
+  return `<article class="vbox vcard" style="--c:${VC[k]}"><div class="vtop">${ICON[k]}<h3><a class="vname" href="${P.u}" target="_blank" rel="noopener">${esc(PN(k))}</a></h3></div>
+  <p class="vn">${esc(T("vnote_"+k))}</p>
+  <a class="btn solid" href="${P.u}" target="_blank" rel="noopener">${T("maps")}</a></article>`;}).join("");};renderVenues();
 
 /* personal greeting from #hash */
 const greet=()=>{const h=decodeURIComponent(location.hash.slice(1));
   const skip=["home","baraat","gang","venue","blessings",""];
-  $("dear").textContent=skip.includes(h)?"With love, laughter & a lot of dhol":"Dear "+h.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ")+",";};
+  $("dear").textContent=skip.includes(h)?T("greet"):T("dear").replace("{n}",h.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" "));};
 greet();addEventListener("hashchange",greet);
 
 /* floating petals */
@@ -535,24 +675,29 @@ ${heart(90,"#e0607e",0)}${heart(310,"#e0607e",1)}${heart(60,"#c2415f",2)}${heart
 /* celebrations accordion */
 const calLink=e=>{const a=`2027020${e.d}`.replace(/^(\d{6})0(\d\d)$/,"$1$2"),b=`202702${String(e.d+1).padStart(2,"0")}`;
   const d1=`202702${String(e.d).padStart(2,"0")}`;
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.n+": "+CFG.groom+" & "+CFG.bride)}&dates=${d1}/${b}&details=${encodeURIComponent(e.one)}`;};
-$("stops").innerHTML=events.map((e,i)=>`<article class="stop" id="ev-${i}" style="--c:${e.c}">
-<button aria-expanded="false" aria-controls="p-${i}"><div class="date"><b>${e.d}</b><span>${e.wk} · Feb</span></div>
-<div><h3>${esc(e.n)}<span class="hi">${esc(e.h)}</span></h3><p class="one">${esc(e.one)}</p></div><span class="tapc"><span class="lbl"></span><span class="chev" aria-hidden="true">⌄</span></span></button>
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.n+": "+CFG.groom+" & "+CFG.bride)}&dates=${d1}/${b}&details=${encodeURIComponent(EF(e,events.indexOf(e),"one"))}`;};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("here",e.isIntersecting)),{rootMargin:"-40% 0px -45% 0px"});
+const markFirst=()=>{const s=[...document.querySelectorAll(".stop")];s.forEach(el=>el.classList.remove("fc"));const f=s.find(el=>!el.classList.contains("open"));if(f)f.classList.add("fc");};
+const renderStops=()=>{$("stops").innerHTML=events.map((e,i)=>`<article class="stop" id="ev-${i}" style="--c:${e.c}">
+<button aria-expanded="false" aria-controls="p-${i}"><div class="date"><b>${e.d}</b><span>${fmtShort(e.d)}</span></div>
+<div><h3>${esc(LANG==="hi"?e.h:e.n)}<span class="hi">${esc(LANG==="hi"?e.n:e.h)}</span></h3><p class="one">${esc(EF(e,i,"one"))}</p>
+<p class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>${esc(PLACES[e.pl]?PN(e.pl):"")}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${esc(e.time||T("time_tba"))}</span></p></div>
+<span class="vbtn"><span class="taphere" aria-hidden="true">${esc(T("taphere"))}</span><span class="vt" data-v="${esc(T("view"))}" data-h="${esc(T("hide"))}"></span><span class="chev" aria-hidden="true">⌄</span></span></button>
 <div class="panel" id="p-${i}" role="region"><div><div class="pin${e.noDress?" solo":""}">
 <div class="scene" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${SCENES[e.tune]||""}</svg>${e.img?`<img class="sceneimg" src="${e.img}" alt="">`:""}</div>
-<div><p>${esc(e.about)}</p>
-<dl class="facts"><dt>Date</dt><dd>${e.wk}, ${e.d} February 2027</dd><dt>Time</dt><dd>${esc(e.time||"To be announced")}</dd><dt>Place</dt><dd class="placedd">${PLACES[e.pl]?`<span>${esc(PLACES[e.pl].n)}</span><a class="dir" href="${PLACES[e.pl].u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z" fill="currentColor"/></svg>Directions</a>`:"To be announced"}</dd></dl>
-<ul>${e.exp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-<div class="player"><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span>Now playing: <b>${esc(e.tn)}</b></span><button class="mini" data-i="${i}" type="button">Pause</button></div>
-<p style="margin-top:12px"><a class="cal" href="${calLink(e)}" target="_blank" rel="noopener">+ Add to Google Calendar</a></p></div>
-${e.noDress?"":`<div class="dress"><h4>What to wear</h4><div class="sw">${e.dress.sw.map(([h,nm])=>`<span><i style="background:${h}"></i>${esc(nm)}</span>`).join("")}</div><p>${esc(e.dress.tip)}</p></div>`}
+<div><p>${esc(EF(e,i,"about"))}</p>
+<dl class="facts"><dt>${T("date")}</dt><dd>${fmtLong(e.d)}</dd><dt>${T("time")}</dt><dd>${esc(e.time||T("tba"))}</dd><dt>${T("place")}</dt><dd class="placedd">${PLACES[e.pl]?`<span>${esc(PN(e.pl))}</span><a class="dir" href="${PLACES[e.pl].u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z" fill="currentColor"/></svg>${T("directions")}</a>`:T("tba")}</dd></dl>
+<ul>${EF(e,i,"exp").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+<div class="player"><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span>${T("now")} <b>${esc(e.song?e.tn:((TNT[LANG]||[])[i]||e.tn))}</b></span><button class="mini" data-i="${i}" type="button">${T("play")}</button></div>
+<p style="margin-top:12px"><a class="cal" href="${calLink(e)}" target="_blank" rel="noopener">${T("cal")}</a></p></div>
+${e.noDress?"":`<div class="dress"><h4>${T("wear")}</h4><div class="sw">${e.dress.sw.map(([h,nm],j)=>`<span><i style="background:${h}"></i>${esc((EF(e,i,"sw")||[])[j]||nm)}</span>`).join("")}</div><p>${esc(EF(e,i,"tip"))}</p></div>`}
 </div></div></div></article>`).join("");
-const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("here",e.isIntersecting)),{rootMargin:"-40% 0px -45% 0px"});
-document.querySelectorAll(".stop").forEach(el=>io.observe(el));
+document.querySelectorAll(".stop").forEach(el=>io.observe(el));markFirst();};renderStops();
 let openI=-1;
-const setOpen=(i)=>{document.querySelectorAll(".stop").forEach((el,k)=>{const on=k===i;el.classList.toggle("open",on);el.querySelector("button").setAttribute("aria-expanded",on);});
-  openI=i;if(i<0){stopTune();return;} if(musicOn)playTune(i);else stopTune();};
+const setOpen=(i,silent)=>{document.querySelectorAll(".stop").forEach((el,k)=>{const on=k===i;el.classList.toggle("open",on);el.querySelector("button").setAttribute("aria-expanded",on);});
+  openI=i;markFirst();if(i<0){stopTune();return;}
+  if(!silent){document.body.classList.add("touched");setTimeout(()=>{const el=$("ev-"+i),r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});},460);}
+  if(musicOn&&!silent)playTune(i);else stopTune();};
 $("stops").addEventListener("click",e=>{const mini=e.target.closest(".mini");
   if(mini){const i=+mini.dataset.i;if(cur===i){stopTune();}else{musicOn=true;syncBtn();playTune(i);}return;}
   const head=e.target.closest(".stop>button");if(!head)return;const i=+head.parentElement.id.slice(3);setOpen(openI===i?-1:i);});
@@ -560,7 +705,7 @@ $("stops").addEventListener("click",e=>{const mini=e.target.closest(".mini");
 const face=c=>`<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="${c}" opacity=".15"/><circle cx="42" cy="46" r="18" fill="#c98a5a"/>
 <path d="M22 40 q20 -30 40 0 q-20 -8 -40 0z" fill="${c}"/><circle cx="35" cy="48" r="2" fill="#2a1a10"/><circle cx="49" cy="48" r="2" fill="#2a1a10"/>
 <path d="M35 55 q7 6 14 0" stroke="#2a1a10" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 84 q24 -26 48 0z" fill="${c}"/></svg>`;
-$("gangList").innerHTML=gang.map(m=>`<div class="mate">${m.img?`<img class="pic" src="${m.img}" alt="${esc(m.n)}" style="--c:${m.c}" loading="lazy">`:face(m.c)}<h3>${esc(m.n)}</h3><p>${esc(m.r)}</p></div>`).join("");
+const renderGang=()=>{$("gangList").innerHTML=gang.map((m,j)=>`<div class="mate">${m.img?`<img class="pic" src="${m.img}" alt="${esc(m.n)}" style="--c:${m.c}" loading="lazy">`:face(m.c)}<h3>${esc(m.n)}</h3><p>${esc((GANGT[LANG]||[])[j]||m.r)}</p></div>`).join("");};renderGang();
 
 
 
@@ -594,35 +739,35 @@ const VOICE={bell:(t,n,d)=>{tone(t,n,d*3,"sine",.25,{a:.005});tone(t,n+12,d*1.5,
   piano:(t,n,d)=>{tone(t,n,d*4,"triangle",.22,{a:.005});tone(t,n+12,d*2,"sine",.05,{a:.005});}};
 const DRUM={B:t=>kick(t,120,65,.8),K:t=>kick(t,150,48,.9),t:t=>noise(t,.08,2400,.3),S:t=>noise(t,.15,1500,.3),h:t=>noise(t,.04,8000,.12,"highpass")};
 const stopTune=()=>{if(songEl){songEl.pause();songEl=null;}if(timer){clearInterval(timer);timer=null;}drones.forEach(o=>{try{o.stop()}catch(_){}});drones=[];
-  document.querySelectorAll(".stop").forEach(el=>el.classList.remove("playing"));document.querySelectorAll(".mini").forEach(b=>b.textContent="Play");cur=null;};
+  document.querySelectorAll(".stop").forEach(el=>el.classList.remove("playing"));document.querySelectorAll(".mini").forEach(b=>b.textContent=T("play"));cur=null;};
 const playTune=i=>{
   if(events[i].song){stopTune();cur=i;songEl=new Audio(events[i].song);songEl.loop=true;songEl.volume=.8;
-    songEl.onerror=()=>{const s=events[i].song;events[i].song=null;if(cur===i)playTune(i);events[i].song=s;};songEl.play().catch(()=>{});const el=$("ev-"+i);el.classList.add("playing");el.querySelector(".mini").textContent="Pause";return;}
+    songEl.onerror=()=>{const s=events[i].song;events[i].song=null;if(cur===i)playTune(i);events[i].song=s;};songEl.play().catch(()=>{});const el=$("ev-"+i);el.classList.add("playing");el.querySelector(".mini").textContent=T("pause");return;}
 try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination);}ac.resume();}catch(_){return;}
-  stopTune();const T=TUNES[events[i].tune],s16=60/T.bpm/4;cur=i;step=0;
-  (T.drone||[]).forEach(n=>{const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o.frequency.value=mf(n);f.type="lowpass";f.frequency.value=700;
+  stopTune();const TU=TUNES[events[i].tune],s16=60/TU.bpm/4;cur=i;step=0;
+  (TU.drone||[]).forEach(n=>{const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o.frequency.value=mf(n);f.type="lowpass";f.frequency.value=700;
     g.gain.value=.035;o.connect(f);f.connect(g);g.connect(master);o.start();drones.push(o);});
-  timer=setInterval(()=>{const t=ac.currentTime+.05,dc=T.drum[step%T.drum.length];if(DRUM[dc])DRUM[dc](t);
-    if(step%2===0){const n=T.mel[(step/2)%T.mel.length];if(n>0)VOICE[T.voice](t,n,s16*2);}
-    if(T.bass&&step%8===0)tone(t,T.bass[(step/8)%T.bass.length]-12,s16*7,"triangle",.3,{a:.01});step++;},s16*1000);
-  const el=$("ev-"+i);el.classList.add("playing");el.querySelector(".mini").textContent="Pause";};
-const syncBtn=()=>{const b=$("dhol");b.classList.toggle("on",musicOn);b.setAttribute("aria-pressed",musicOn);b.textContent=musicOn?"Music: on":"Music: off";};
+  timer=setInterval(()=>{const t=ac.currentTime+.05,dc=TU.drum[step%TU.drum.length];if(DRUM[dc])DRUM[dc](t);
+    if(step%2===0){const n=TU.mel[(step/2)%TU.mel.length];if(n>0)VOICE[TU.voice](t,n,s16*2);}
+    if(TU.bass&&step%8===0)tone(t,TU.bass[(step/8)%TU.bass.length]-12,s16*7,"triangle",.3,{a:.01});step++;},s16*1000);
+  const el=$("ev-"+i);el.classList.add("playing");el.querySelector(".mini").textContent=T("pause");};
+const syncBtn=()=>{const b=$("dhol");b.classList.toggle("on",musicOn);b.setAttribute("aria-pressed",musicOn);b.textContent=musicOn?T("music_on"):T("music_off");};
 $("dhol").addEventListener("click",()=>{musicOn=!musicOn;syncBtn();if(!musicOn)stopTune();else if(openI>=0)playTune(openI);});
 const wa=m=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(m)}`;
 /* recent wishes banner */
 let WISHES=[];const WC=["#5b7a3e","#c45a78","#c9a24a","#1f4e8c","#b8601e"];
 const renderWishes=()=>{const items=WISHES.length?WISHES.map((w,k)=>`<span class="wish"><i style="background:${WC[k%5]}">${esc((w.name||"?").trim().charAt(0).toUpperCase())}</i><q>${esc(w.text)}</q><b>— ${esc(w.name)}</b></span>`)
-  :['<span class="wish empty">Be the first to send your blessings to Sahil &amp; Taniya ♥</span>'];
+  :[`<span class="wish empty">${esc(T("wishes_empty"))}</span>`];
   let row=items.join("");while(items.length&&items.length<6){items.push(...items);row=items.join("");}
   $("wt").innerHTML=row+row;$("wt").style.setProperty("--dur",Math.max(25,items.length*7)+"s");};
 renderWishes();
 fetch("wishes.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){WISHES=d.filter(w=>w&&w.text&&w.name).concat(WISHES.filter(w=>w.mine));renderWishes();}}).catch(()=>{});
 /* blessings */
 $("bForm").addEventListener("submit",e=>{e.preventDefault();const name=$("bName").value.trim(),txt=$("bText").value.trim();
-  if(!txt){$("bErr").textContent="Write a few words of blessing first.";$("bText").focus();return;}
-  if(!name){$("bErr").textContent="Add your name so the couple knows who blessed them.";$("bName").focus();return;}
-  $("bErr").textContent="";$("bQ").textContent="“"+txt+"”";$("bBy").textContent="With love, "+name;
-  const m=`Blessing for ${CFG.groom} & ${CFG.bride} ♥\n\n"${txt}"\n\nWith love, ${name}`;$("bWa").href=wa(m);$("bCopy").dataset.t=m;
+  if(!txt){$("bErr").textContent=T("err_text");$("bText").focus();return;}
+  if(!name){$("bErr").textContent=T("err_name");$("bName").focus();return;}
+  $("bErr").textContent="";$("bQ").textContent="“"+txt+"”";$("bBy").textContent=T("with_love")+" "+name;
+  const m=`♥ ${CFG.groom} & ${CFG.bride} ♥\n\n"${txt}"\n\n${T("with_love")} ${name}`;$("bWa").href=wa(m);$("bCopy").dataset.t=m;
   WISHES.unshift({name,text:txt,mine:true});renderWishes();
   $("bCard").classList.remove("show");void $("bCard").offsetWidth;$("bCard").classList.add("show");
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const P=$("petals"),cols=["#f3b3c2","#e07f98","#e3c27a","#a9bf86","#fffaf0"];
@@ -630,7 +775,30 @@ $("bForm").addEventListener("submit",e=>{e.preventDefault();const name=$("bName"
       p.style.animationDuration=(2.5+Math.random()*2.5)+"s";p.style.animationDelay=(Math.random()*.8)+"s";P.appendChild(p);setTimeout(()=>p.remove(),6000);}}
   try{localStorage.setItem("bxName",name)}catch(_){}});
 try{const v=localStorage.getItem("bxName");if(v)$("bName").value=v;}catch(_){}
-$("bCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("bCopy").dataset.t||"");$("bCopy").textContent="Copied ✓";}catch(_){$("bCopy").textContent="Copy not allowed here";}});
+$("bCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("bCopy").dataset.t||"");$("bCopy").textContent=T("copied");}catch(_){$("bCopy").textContent=T("copy_no");}});
+const applyLang=l=>{LANG=I18N[l]?l:"en";try{localStorage.setItem("lang",LANG)}catch(_){}
+  document.documentElement.lang=LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=T(el.dataset.i18n);});
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{el.innerHTML=T(el.dataset.i18nHtml);});
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{el.placeholder=T(el.dataset.i18nPh);});
+  document.querySelectorAll(".lcard").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===LANG)));
+  $("heroDate").textContent=new Intl.DateTimeFormat(LOC[LANG],{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"}).format(wd);
+  greet();syncBtn();renderVenues();renderGang();renderWishes();renderStops();
+  document.querySelectorAll(".stop").forEach((el,k)=>{const on=k===openI;el.classList.toggle("open",on);el.querySelector("button").setAttribute("aria-expanded",String(on));
+    if(cur===k){el.classList.add("playing");el.querySelector(".mini").textContent=T("pause");}});markFirst();};
+let chosen=false;try{chosen=!!localStorage.getItem("langChosen");}catch(_){}
+const menu=$("menu"),scrim=$("scrim"),burger=$("burger"),pop=$("langpop");
+const openMenu=()=>{menu.hidden=false;scrim.hidden=false;requestAnimationFrame(()=>{menu.classList.add("on");scrim.classList.add("on");});burger.setAttribute("aria-expanded","true");$("mclose").focus();};
+const closeMenu=(back)=>{menu.classList.remove("on");scrim.classList.remove("on");burger.setAttribute("aria-expanded","false");setTimeout(()=>{menu.hidden=true;if(!pop.classList.contains("on"))scrim.hidden=true;},300);if(back)burger.focus();};
+const closePop=()=>{pop.classList.remove("on");setTimeout(()=>{pop.hidden=true;},300);chosen=true;try{localStorage.setItem("langChosen","1")}catch(_){}};
+burger.addEventListener("click",openMenu);$("mclose").addEventListener("click",()=>closeMenu(true));scrim.addEventListener("click",()=>closeMenu(true));
+menu.addEventListener("click",e=>{if(e.target.closest(".mnav a"))closeMenu(false);});
+document.addEventListener("click",e=>{const b=e.target.closest(".lcard");if(!b)return;applyLang(b.dataset.l);chosen=true;try{localStorage.setItem("langChosen","1")}catch(_){}if(!pop.hidden)closePop();});
+$("lpX").addEventListener("click",closePop);pop.addEventListener("click",e=>{if(e.target===pop)closePop();});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!pop.hidden)closePop();else if(!menu.hidden)closeMenu(true);});
+if(!chosen)setTimeout(()=>{if(chosen||!menu.hidden)return;pop.hidden=false;requestAnimationFrame(()=>pop.classList.add("on"));const f=pop.querySelector(`.lcard[data-l="${LANG}"]`)||pop.querySelector(".lcard");f.focus({preventScroll:true});},10000);
+applyLang(LANG);
+setOpen(0,true);
 }
 </script>
 </body>
