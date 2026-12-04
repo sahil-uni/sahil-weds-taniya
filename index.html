@@ -417,10 +417,11 @@ form button[disabled]{opacity:.6;cursor:wait}
 .bwall{max-width:980px;margin:26px auto 4px}
 .bwcount{font-weight:700;color:var(--head);margin:0 0 12px;font-size:17px}
 .bwrow{position:relative;display:flex;align-items:center;gap:8px}
-.bwtrack{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;scrollbar-width:none;outline:none}
+.bwtrack{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 18px;scrollbar-width:none;outline:none}
 .bwtrack::-webkit-scrollbar{display:none}
+.bwtrack.still{justify-content:center}
 .bwtrack:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:16px}
-.bw{position:relative;flex:0 0 min(320px,84%);scroll-snap-align:center;display:flex;flex-direction:column;text-align:left;background:var(--card);border-radius:20px;padding:22px 22px 16px;border-top:5px solid var(--c);box-shadow:0 14px 30px -18px rgba(60,40,20,.45)}
+.bw{position:relative;flex:0 0 min(320px,84%);display:flex;flex-direction:column;text-align:left;background:var(--card);border-radius:20px;padding:22px 22px 16px;border-top:5px solid var(--c);box-shadow:0 14px 30px -18px rgba(60,40,20,.45)}
 .bw.empty{flex-basis:min(520px,100%);margin:0 auto;text-align:center;align-items:center;--c:var(--gold)}
 .bwq{font-family:Georgia,serif;font-size:58px;line-height:.6;height:28px;color:var(--c);opacity:.55}
 .bwt{margin:6px 0 10px;font-size:18px;line-height:1.55;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
@@ -510,12 +511,7 @@ form button[disabled]{opacity:.6;cursor:wait}
     <h2 data-i18n="bless_title">Shower your blessings</h2>
     <p class="lead"><span class="hi">आशीर्वाद</span> <span data-i18n="bless_lead">Write a few words for Sahil &amp; Saanvi.</span></p>
     <div class="bwall" aria-label="Blessings">
-      <p class="bwcount" id="bwCount"></p>
-      <div class="bwrow">
-        <button class="bwnav" id="bwPrev" type="button" aria-label="Previous">‹</button>
-        <div class="bwtrack" id="bwTrack" tabindex="0"></div>
-        <button class="bwnav" id="bwNext" type="button" aria-label="Next">›</button>
-      </div>
+      <div class="bwtrack" id="bwTrack"></div>
     </div>
     <form id="bForm" class="bform" novalidate>
       <label><span data-i18n="your_name">Your name</span><input id="bName" autocomplete="name"></label>
@@ -806,22 +802,31 @@ const wa=m=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(m)}`;
 /* recent wishes banner */
 let WISHES=[];const WC=["#5b7a3e","#c45a78","#c9a24a","#1f4e8c","#b8601e"];
 const WCOL=["#5f9a3c","#e0607e","#d9a530","#1f5fae","#8a5cc9"];
-const renderWishes=()=>{const tr=$("bwTrack"),n=WISHES.length;
-  $("bwCount").textContent=n?(n===1?T("wall_1"):T("wall_n").replace("{n}",n)):"";
-  tr.innerHTML=n?WISHES.map((w,k)=>`<article class="bw${w.mine?" mine":""}" style="--c:${WCOL[k%5]}">
+const card=(w,k,dup)=>`<article class="bw${w.mine?" mine":""}" style="--c:${WCOL[k%5]}"${dup?' aria-hidden="true"':""}>
     ${w.mine?`<span class="bwyou">${esc(T("you"))}</span>`:""}<span class="bwq" aria-hidden="true">“</span>
     <p class="bwt">${esc(w.text)}</p><button class="bwmore" type="button" hidden>${esc(T("more"))}</button>
-    <footer><i aria-hidden="true">${esc((w.name||"?").trim().charAt(0).toUpperCase())}</i><b>${esc(w.name)}</b><span aria-hidden="true">♥</span></footer></article>`).join("")
-   :`<article class="bw empty"><span class="bwq" aria-hidden="true">“</span><p class="bwt">${esc(T("wall_empty"))}</p></article>`;
-  requestAnimationFrame(()=>{tr.querySelectorAll(".bw").forEach(c=>{const t=c.querySelector(".bwt"),b=c.querySelector(".bwmore");if(b&&t.scrollHeight>t.clientHeight+2)b.hidden=false;});
-    const many=tr.scrollWidth>tr.clientWidth+4;$("bwPrev").hidden=$("bwNext").hidden=!many;});};
+    <footer><i aria-hidden="true">${esc((w.name||"?").trim().charAt(0).toUpperCase())}</i><b>${esc(w.name)}</b><span aria-hidden="true">♥</span></footer></article>`;
+let bwLoop=0,bwPos=0;
+const renderWishes=()=>{const tr=$("bwTrack"),n=WISHES.length;
+  if(!n){tr.classList.add("still");tr.innerHTML=`<article class="bw empty"><span class="bwq" aria-hidden="true">“</span><p class="bwt">${esc(T("wall_empty"))}</p></article>`;bwLoop=0;return;}
+  tr.classList.remove("still");
+  let base=WISHES.map((w,k)=>[w,k]);while(base.length<5)base=base.concat(WISHES.map((w,k)=>[w,k]));
+  tr.innerHTML=base.map(([w,k],i)=>card(w,k,i>=n)).join("")+base.map(([w,k])=>card(w,k,true)).join("");
+  bwPos=0;tr.scrollLeft=0;
+  requestAnimationFrame(()=>{const cs=tr.querySelectorAll(".bw");bwLoop=cs[base.length].offsetLeft-cs[0].offsetLeft;
+    cs.forEach(c=>{const t=c.querySelector(".bwt"),b=c.querySelector(".bwmore");if(b&&t.scrollHeight>t.clientHeight+2)b.hidden=false;});});};
 renderWishes();
-{const tr=$("bwTrack");let hold=0;const step=()=>{const c=tr.querySelector(".bw");return c?c.getBoundingClientRect().width+16:300;};
- const go=d=>{const max=tr.scrollWidth-tr.clientWidth;if(max<=4)return;let x=tr.scrollLeft+d*step();if(x>max+4)x=0;if(x<-4)x=max;tr.scrollTo({left:x,behavior:"smooth"});};
- $("bwNext").addEventListener("click",()=>{hold=Date.now();go(1);});$("bwPrev").addEventListener("click",()=>{hold=Date.now();go(-1);});
- ["pointerdown","touchstart","wheel","focusin","mouseenter"].forEach(ev=>tr.addEventListener(ev,()=>{hold=Date.now();},{passive:true}));
- tr.addEventListener("click",e=>{const b=e.target.closest(".bwmore");if(!b)return;const c=b.closest(".bw");const open=c.classList.toggle("open");b.textContent=open?T("less"):T("more");hold=Date.now()+20000;});
- if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(Date.now()-hold<9000||document.hidden)return;const r=tr.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;go(1);},4500);}
+{const tr=$("bwTrack");let hold=0,last=0;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ ["pointerdown","touchstart","wheel","mouseenter"].forEach(ev=>tr.addEventListener(ev,()=>{hold=Date.now()+2500;},{passive:true}));
+ tr.addEventListener("mouseleave",()=>{hold=Date.now()+600;});
+ tr.addEventListener("scroll",()=>{if(Date.now()<hold)bwPos=tr.scrollLeft;},{passive:true});
+ tr.addEventListener("click",e=>{const b=e.target.closest(".bwmore");if(!b)return;const c=b.closest(".bw");const open=c.classList.toggle("open");b.textContent=open?T("less"):T("more");hold=Date.now()+(open?15000:1500);});
+ const tick=t=>{const dt=Math.min(50,t-(last||t));last=t;
+   if(!reduce&&bwLoop&&Date.now()>hold&&!document.hidden){const r=tr.getBoundingClientRect();
+     if(r.bottom>0&&r.top<innerHeight){bwPos+=dt*0.045;if(bwPos>=bwLoop)bwPos-=bwLoop;tr.scrollLeft=bwPos;}}
+   else if(bwLoop&&bwPos>=bwLoop){bwPos-=bwLoop;tr.scrollLeft=bwPos;}
+   requestAnimationFrame(tick);};
+ requestAnimationFrame(tick);}
 const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(d=>Array.isArray(d)?d.filter(w=>w&&w.text&&w.name):[]).catch(()=>[]);
 Promise.all([WISHES_URL?getJSON(WISHES_URL):Promise.resolve([]),getJSON("wishes.json")]).then(([s,f])=>{
   const seen=new Set(),all=[];for(const w of [...s,...f]){const k=(w.name+"|"+w.text).toLowerCase();if(!seen.has(k)){seen.add(k);all.push({name:String(w.name),text:String(w.text)});}}
@@ -843,7 +848,7 @@ $("bForm").addEventListener("submit",e=>{e.preventDefault();const name=$("bName"
       .finally(()=>{btn.disabled=false;});}
   else{st.textContent="";}$("bBy").textContent=T("with_love")+" "+name;
   const m=`♥ ${CFG.groom} & ${CFG.bride} ♥\n\n"${txt}"\n\n${T("with_love")} ${name}`;$("bWa").href=wa(m);$("bCopy").dataset.t=m;
-  WISHES.unshift({name,text:txt,mine:true});renderWishes();$("bwTrack").scrollTo({left:0});
+  WISHES.unshift({name,text:txt,mine:true});renderWishes();
   $("bCard").classList.remove("show");void $("bCard").offsetWidth;$("bCard").classList.add("show");
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const P=$("petals"),cols=["#f3b3c2","#e07f98","#e3c27a","#a9bf86","#fffaf0"];
     for(let k=0;k<40;k++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[k%5];
