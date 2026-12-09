@@ -879,9 +879,16 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!pop.hidde
 if(!chosen)setTimeout(()=>{if(chosen||!menu.hidden)return;pop.hidden=false;requestAnimationFrame(()=>pop.classList.add("on"));const f=pop.querySelector(`.lcard[data-l="${LANG}"]`)||pop.querySelector(".lcard");f.focus({preventScroll:true});},10000);
 applyLang(LANG);
 setOpen(0,true);
+
+/* count this visit in the Google Sheet ("Visits" tab) */
+try{if(WISHES_URL&&/sahilwedstaniya\.de$/.test(location.hostname)&&!sessionStorage.getItem("vSent")){
+  sessionStorage.setItem("vSent","1");
+  const ua=navigator.userAgent,first=localStorage.getItem("vSeen")?"0":"1";localStorage.setItem("vSeen","1");
+  const device=/iPad|Tablet/i.test(ua)?"Tablet":/Mobi|Android|iPhone/i.test(ua)?"Phone":"Computer";
+  let ref="Direct / QR / WhatsApp";try{if(document.referrer){const r=new URL(document.referrer).hostname;if(!/sahilwedstaniya/.test(r))ref=r;}}catch(e){}
+  fetch(WISHES_URL,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({type:"visit",device,lang:LANG,ref,first})}).catch(()=>{});
+}}catch(e){}
 }
 </script>
-<!-- Visitor counter (GoatCounter, no cookies). Your stats: https://sahilwedstaniya.goatcounter.com -->
-<script data-goatcounter="https://sahilwedstaniya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
