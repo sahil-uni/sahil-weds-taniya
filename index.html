@@ -434,6 +434,8 @@ form button[disabled]{opacity:.6;cursor:wait}
 .bwnav{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--head);font-size:26px;line-height:1;cursor:pointer}
 .bwnav:hover{border-color:var(--gold)}.bwnav[hidden]{display:none}
 @media(max-width:600px){.bwnav{display:none}.bw{flex-basis:86%}.bwt{font-size:17px}}
+.stop h3 .real{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:.7em;color:var(--c);margin-left:8px;white-space:nowrap}
+:lang(hi) .stop h3 .real{font-family:"Tiro Devanagari Hindi",serif;font-style:normal}
 </style>
 </head>
 <body>
@@ -717,6 +719,15 @@ ${["#e0607e","#d9a530","#5f9a3c","#1f5fae","#8a5cc9","#e0607e","#d9a530","#1f5fa
 
 ${heart(90,"#e0607e",0)}${heart(310,"#e0607e",1)}${heart(60,"#c2415f",2)}${heart(120,"#f3b3c2",1.5)}${heart(340,"#f3b3c2",.5)}`
 };
+/* event nicknames, shown with the real name in brackets */
+const NICK={
+  satsang:{en:"Divine Beginnings",hi:"दिव्य शुभारंभ",de:"Göttlicher Auftakt"},
+  shagun:{en:"The Promise",hi:"एक वादा",de:"Das Versprechen"},
+  cocktail:{en:"Raise a Toast",hi:"जश्न की शाम",de:"Auf uns!"},
+  mehndi:{en:"Henna & Happiness",hi:"मेहंदी और मुस्कान",de:"Henna & Glück"},
+  saant:{en:"Golden Glow",hi:"सुनहरी चमक",de:"Goldener Schimmer"},
+  baraat:{en:"Forever Begins",hi:"सदा का साथ",de:"Für immer beginnt"},
+  reception:{en:"Happily Ever After",hi:"हमेशा की खुशियाँ",de:"Glücklich bis ans Ende"}};
 /* event times (24h in the data, shown per language) */
 const clk=s=>{const[H,M]=s.split(":").map(Number);if(LANG==="de")return `${H}:${String(M).padStart(2,"0")} Uhr`;
   const h12=H%12||12,mm=String(M).padStart(2,"0");if(LANG==="hi")return `${H<12?"सुबह":H<16?"दोपहर":H<19?"शाम":"रात"} ${h12}:${mm}`;return `${h12}:${mm} ${H<12?"am":"pm"}`;};
@@ -731,7 +742,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("h
 const markFirst=()=>{const s=[...document.querySelectorAll(".stop")];s.forEach(el=>el.classList.remove("fc"));const f=s.find(el=>!el.classList.contains("open"));if(f)f.classList.add("fc");};
 const renderStops=()=>{$("stops").innerHTML=events.map((e,i)=>`<article class="stop" id="ev-${i}" style="--c:${e.c}">
 <button aria-expanded="false" aria-controls="p-${i}"><div class="date"><b>${e.d}</b><span>${fmtShort(e.d)}</span></div>
-<div><h3>${esc(LANG==="hi"?e.h:e.n)}<span class="hi">${esc(LANG==="hi"?e.n:e.h)}</span></h3><p class="one">${esc(EF(e,i,"one"))}</p>
+<div><h3>${esc(NICK[e.tune]?NICK[e.tune][LANG]||NICK[e.tune].en:e.n)}<span class="real">(${esc(LANG==="hi"?e.h:e.n)})</span></h3><p class="one">${esc(EF(e,i,"one"))}</p>
 <p class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>${esc(PLACES[e.pl]?PN(e.pl):"")}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${esc(TMS(e))}</span></p></div>
 <span class="vbtn"><span class="taphere" aria-hidden="true">${esc(T("taphere"))}</span><span class="vt" data-v="${esc(T("view"))}" data-h="${esc(T("hide"))}"></span><span class="chev" aria-hidden="true">⌄</span></span></button>
 <div class="panel" id="p-${i}" role="region"><div><div class="pin${e.noDress?" solo":""}">
