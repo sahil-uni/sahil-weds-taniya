@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Taniya weds Sahil</title>
+<title>Sahil weds Saanvi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Yatra+One&family=Rozha+One&family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
    PICTURE: the logo and names; the groom on his ghodi riding down the timeline as you scroll
    COLOUR and TYPE: from the S&T logo: ivory paper, sage green, antique gold, lotus pink, peacock blue; Cormorant Garamond + Mukta + Tiro Devanagari
    LAYOUT: ivory watercolour hero with the logo, ivory/sage bands, ticket-shaped RSVP, olive footer */
-:root{color-scheme:light dark;--pea:#5b7a3e;--pea2:#34482a;--kes:#c9a24a;--kes2:#9c7522;--gold:#c9a24a;--lotus:#d9708a;--peacock:#6f93b3;
+:root{color-scheme:light dark;--pea:#5b7a3e;--pea2:#34482a;--kes:#c9a24a;--kes2:#9c7522;--gold:#c9a24a;--lotus:#d9708a;--peacock:#1f4e8c;
 --bg:light-dark(#fbf7ee,#161a12);--tint:light-dark(#f1efe1,#1e2418);--ink:light-dark(#2c3324,#f2eedf);
 --soft:light-dark(#66705a,#b9bfa8);--card:light-dark(#fffdf7,#22281c);--line:light-dark(#e6dfc8,#3a4230);--head:light-dark(#34482a,#cfdcae)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -31,7 +31,7 @@ h2{font-size:clamp(34px,5vw,52px);color:var(--head)}
 header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
 padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
 .mono{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);overflow:hidden;background:#fff;flex:none;display:block}
-.mono img{width:100%;height:100%;object-fit:contain;padding:3px;transform:none}
+.mono img{width:100%;height:100%;object-fit:cover;transform:scale(1.35);transform-origin:50% 52%}
 header nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 header nav a,header nav button{color:var(--head);text-decoration:none;padding:10px 12px;border-radius:999px;font:600 15px Mukta,sans-serif;background:none;border:0;cursor:pointer;min-height:44px}
 header nav a:hover,header nav button:hover,header nav a:focus-visible,header nav button:focus-visible{background:var(--tint);outline:none}
@@ -46,7 +46,7 @@ text-align:center;padding:40px max(5vw,16px) 64px;overflow:hidden;min-height:min
 .dear{color:var(--kes2);font-size:19px;margin:0 0 6px;min-height:1.6em}
 .from{font-family:"Tiro Devanagari Hindi",serif;color:var(--pea);font-size:clamp(20px,3vw,26px)}
 .hero h1{font-size:clamp(52px,10vw,104px);color:var(--head);margin:4px 0}
-.logo{display:block;width:auto;height:clamp(190px,30vw,270px);max-width:80%;object-fit:contain;margin:0 auto 4px}
+.logo{display:block;width:clamp(190px,28vw,290px);margin:0 auto 4px}
 :root[data-theme=dark] .logo{border-radius:28px;background:#fbf7ee}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{border-radius:28px;background:#fbf7ee}}
 .hero h1 .w{display:block;font-family:"Tiro Devanagari Hindi",serif;font-size:.32em;color:var(--lotus);margin:.15em 0}
@@ -96,7 +96,6 @@ border-left:6px solid var(--c);transition:transform .4s,box-shadow .4s}
 .scene{position:relative}
 .scene svg{display:block;width:100%;height:100%}
 .sceneimg.off{transform:translateX(-35%)}
-.sceneimg.l{height:92%;transform:translateX(-96%)}.sceneimg.r{height:92%;transform:translateX(-4%)}
 .sceneimg{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%);filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
 .scene *{transform-box:fill-box}
 .stop:not(.open) .scene *{animation-play-state:paused!important}
@@ -132,8 +131,6 @@ border-left:6px solid var(--c);transition:transform .4s,box-shadow .4s}
 .hit{transform-origin:0 0;animation:hit .5s ease-in-out infinite alternate}
 @keyframes hit{to{transform:rotate(18deg)}}
 .fall{animation:fall2 3.5s linear infinite}
-.lad{transform-box:fill-box;transform-origin:50% 0;animation:lad 2.6s ease-in-out infinite alternate}
-@keyframes lad{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes fall2{to{transform:translateY(190px) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.scene *{animation:none!important;opacity:1!important}}
 .placedd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -166,7 +163,7 @@ border-left:6px solid var(--c);transition:transform .4s,box-shadow .4s}
 /* groom's gang */
 .gang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px auto 0;max-width:940px}
 @media(max-width:760px){.gang{grid-template-columns:minmax(0,1fr);max-width:340px}}
-.vboxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-left:auto;margin-right:auto;gap:18px;margin-top:32px;align-items:start}
+.vboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;align-items:start}
 @media(max-width:820px){.vboxes{grid-template-columns:minmax(0,1fr)}}
 .vbox{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;overflow:hidden;transition:box-shadow .3s,transform .3s}
 .vbox.open{box-shadow:0 20px 40px -24px var(--c);transform:translateY(-3px)}
@@ -263,8 +260,8 @@ footer h2{color:#fff!important;font-size:42px}footer .hi{color:#ffd98a}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* ===== fun theme: ivory paper + the logo's brightest colours ===== */
-:root{--bg:light-dark(#fff8f6,#17140f);--ink:light-dark(#2b2a33,#f6efe2);--soft:light-dark(#6b6372,#c9bfb2);--card:light-dark(#ffffff,#231f19);--line:light-dark(#f0e3cc,#3d352a);
---pink:#d9708a;--pink2:#b44a6b;--blue:#6f93b3;--blue2:#2f5d66;--green:#6f9a6a;--gold:#c9a24a;--head:light-dark(#a33d61,#f2b6c6);--tint:light-dark(#fcecef,#2a1c20)}
+:root{--bg:light-dark(#fffaf0,#17140f);--ink:light-dark(#2b2a33,#f6efe2);--soft:light-dark(#6b6372,#c9bfb2);--card:light-dark(#ffffff,#231f19);--line:light-dark(#f0e3cc,#3d352a);
+--pink:#e0607e;--pink2:#c2415f;--blue:#1f5fae;--blue2:#173f78;--green:#5f9a3c;--gold:#d9a530;--head:light-dark(#173f78,#9cc3f5);--tint:light-dark(#fdf1f3,#2a1c20)}
 h1,h2,h3{font-family:"Yatra One","Cormorant Garamond",Georgia,serif;font-weight:400;letter-spacing:.005em}
 h2{color:var(--head)}
 h2::after{content:"";display:block;width:120px;height:12px;margin:14px auto 0;
@@ -345,16 +342,16 @@ body:not(.touched) .stop:not(.open) .vbtn{animation:nudge 2.2s ease-in-out 1s 3}
 /* ===== language switch, bigger cards, "tap here" badge ===== */
 header{gap:10px}
 .lang{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #e6dfc8}
-.lang button{border:0;background:none;min-width:44px;min-height:40px;padding:0 10px;border-radius:999px;font:700 15px Mukta,system-ui,sans-serif;color:#8e3557;cursor:pointer}
-.lang button[aria-pressed=true]{background:#8e3557;color:#fff}
+.lang button{border:0;background:none;min-width:44px;min-height:40px;padding:0 10px;border-radius:999px;font:700 15px Mukta,system-ui,sans-serif;color:#173f78;cursor:pointer}
+.lang button[aria-pressed=true]{background:#173f78;color:#fff}
 .lang button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 header nav{margin-left:0}
 .stop>button{padding:22px 24px}
 .stop h3{font-size:30px}
 .date{padding:12px 6px}.date b{font-size:34px}
 .vbtn{position:relative;min-height:54px;font-size:17px;padding:10px 20px 10px 24px}
-.taphere{display:none;position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);background:#8e3557;color:#fff;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);animation:bobx 1.1s ease-in-out infinite}
-.taphere::after{content:"";position:absolute;left:100%;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:#8e3557}
+.taphere{display:none;position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);background:#173f78;color:#fff;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);animation:bobx 1.1s ease-in-out infinite}
+.taphere::after{content:"";position:absolute;left:100%;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:#173f78}
 @keyframes bobx{50%{transform:translate(-5px,-50%)}}
 body:not(.touched) .stop.fc .taphere{display:block}
 @media(max-width:600px){
@@ -367,7 +364,7 @@ body:not(.touched) .stop.fc .taphere{display:block}
  .stop h3{font-size:25px}
  body:not(.touched) .stop.fc .vbtn{margin-top:24px}
  .taphere{right:12px;left:auto;top:auto;bottom:calc(100% - 14px);transform:none;animation-name:boby}
- .taphere::after{left:auto;right:22px;top:100%;margin:0;border-left-color:transparent;border-top-color:#8e3557}
+ .taphere::after{left:auto;right:22px;top:100%;margin:0;border-left-color:transparent;border-top-color:#173f78}
  @keyframes boby{50%{transform:translateY(-4px)}}
 }
 @media(max-width:480px){header nav .cta{display:none}}
@@ -375,7 +372,7 @@ body:not(.touched) .stop.fc .taphere{display:block}
 
 /* ===== menu (☰), language cards & popup, venue cards ===== */
 header{justify-content:space-between}
-.burger{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px 8px 14px;border:0;border-radius:999px;background:#8e3557;color:#fff;font:700 17px Mukta,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 18px -10px #8e3557}
+.burger{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px 8px 14px;border:0;border-radius:999px;background:#173f78;color:#fff;font:700 17px Mukta,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 18px -10px #173f78}
 .burger:focus-visible,.xbtn:focus-visible,.lcard:focus-visible,.mnav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .bars{display:grid;gap:4px}.bars i{display:block;width:22px;height:3px;border-radius:2px;background:#fff}
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(23,20,15,.45);opacity:0;transition:opacity .3s}
@@ -392,7 +389,7 @@ header{justify-content:space-between}
 .langcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .lcard{display:grid;justify-items:center;gap:8px;padding:12px 6px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 15px Mukta,system-ui,sans-serif;cursor:pointer}
 .lcard .flag{width:46px;height:30px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12);object-fit:cover}
-.lcard[aria-pressed=true]{border-color:var(--blue);background:#e8f0fb;color:#8e3557}
+.lcard[aria-pressed=true]{border-color:var(--blue);background:#e8f0fb;color:#173f78}
 :root[data-theme=dark] .lcard[aria-pressed=true]{background:#1c2a40;color:#fff}
 .langpop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(23,20,15,.55);opacity:0;transition:opacity .3s}
 .langpop.on{opacity:1}
@@ -439,33 +436,8 @@ form button[disabled]{opacity:.6;cursor:wait}
 .bwnav{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--head);font-size:26px;line-height:1;cursor:pointer}
 .bwnav:hover{border-color:var(--gold)}.bwnav[hidden]{display:none}
 @media(max-width:600px){.bwnav{display:none}.bw{flex-basis:86%}.bwt{font-size:17px}}
-.soonaddr{margin:10px 0 0;font-weight:700;color:var(--soft)}
-span.vname::after{content:none!important}
-/* ===== our story ===== */
-.story{text-align:center;background:light-dark(#fffaf3,#1b1714)}
-.stkick{font:700 13px Mukta,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--pink2);margin:0 0 10px}
-.stkick .hi{letter-spacing:.05em;text-transform:none}
-.sth{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(40px,7vw,76px);line-height:1.02;color:light-dark(#4a2131,#f6dfe6)}
-.sth span,.sth em{display:block}.sth em{font-style:italic;font-weight:600;color:var(--pink2)}
-.stlead{max-width:640px;margin:18px auto 0;font-size:17px;line-height:1.7;color:var(--soft)}
-.stgrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:34px;align-items:center;max-width:1080px;margin:46px auto 0}
-.polar{position:relative;margin:0;background:#fff;padding:14px 14px 0;box-shadow:0 22px 40px -22px rgba(60,30,40,.45);transition:transform .4s}
-.polar img{display:block;width:100%;height:auto}
-.polar figcaption{font:italic 600 19px "Cormorant Garamond",Georgia,serif;color:var(--pink2);padding:14px 6px 18px}
-.pl{transform:rotate(-3deg)}.pr{transform:rotate(3deg)}.polar:hover{transform:rotate(0) scale(1.02)}
-.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(236,214,170,.8);transform:rotate(-4deg)}
-.pr .tape{transform:rotate(5deg)}
-.stspark{font-size:30px;color:var(--gold)}
-.stlab{font:700 13px Mukta,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--pink2);margin:8px 0 12px}
-.stq{font:italic 600 clamp(22px,2.4vw,28px)/1.45 "Cormorant Garamond",Georgia,serif;color:light-dark(#4a3a40,#eadbd0);margin:0}
-.ststars{display:block;margin-top:16px;color:var(--pink);letter-spacing:.6em}
-.stend{margin:46px 0 0;font:italic 600 clamp(20px,2.4vw,26px) "Cormorant Garamond",Georgia,serif;color:var(--pink2)}
-.stend b{color:var(--pink);margin:0 8px}
-@media(max-width:820px){.stgrid{grid-template-columns:1fr;gap:30px;max-width:420px}.stmid{order:-1}.pr{max-width:300px;margin:0 auto}}
-.scene.full{height:auto;background:none}
-.scene.full svg{display:none}
-.scene.full .sceneimg{position:static;display:block;transform:none!important;width:100%;height:auto;max-height:460px;max-width:460px;margin:0 auto;object-fit:cover;object-position:50% 25%;filter:none;border-radius:18px}
-.vaddr{margin:0 0 10px;font-weight:700;color:var(--ink);font-size:16px}
+.stop h3 .real{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:.7em;color:var(--c);margin-left:8px;white-space:nowrap}
+:lang(hi) .stop h3 .real{font-family:"Tiro Devanagari Hindi",serif;font-style:normal}
 </style>
 </head>
 <body>
@@ -478,6 +450,7 @@ span.vname::after{content:none!important}
   <button class="xbtn" id="mclose" type="button" aria-label="Close">×</button>
   <nav class="mnav">
     <a href="#baraat" data-i18n="nav_events">Events</a>
+    <a href="#gang" data-i18n="nav_gang">Groom's gang</a>
     <a href="#venue" data-i18n="venue_title">Where to find us</a>
     <a href="#blessings" data-i18n="nav_bless">Send blessings</a>
   </nav>
@@ -497,44 +470,42 @@ span.vname::after{content:none!important}
 <section class="hero" id="home">
   <div class="floaty" id="floaty" aria-hidden="true"></div>
   <div class="inner">
-    <img class="logo" src="logo.webp" alt="Sahil and Taniya monogram with a lotus, a chhatri and a peacock">
+    <img class="logo" src="logo.webp" alt="Sahil and Saanvi monogram with a lotus, a chhatri and a peacock">
     <p class="dear" id="dear"></p>
-    <p class="from">कन्या पक्ष की ओर से सादर आमंत्रण</p>
-    <h1><span id="b">Taniya</span><span class="w">संग</span><span id="g">Sahil</span></h1>
-    <p class="sub"><span data-i18n="sub">Taniya's family invites you to celebrate with us · </span><b id="heroDate">16 February 2027</b></p>
+    <p class="from">वर पक्ष की ओर से सादर आमंत्रण</p>
+    <h1><span id="g">Sahil</span><span class="w">संग</span><span id="b">Saanvi</span></h1>
+    <p class="sub"><span data-i18n="sub">The groom's family invites you to ride with the baraat · </span><b id="heroDate">16 February 2027</b></p>
     <div class="count" aria-label="Countdown to the baraat">
       <div><b id="cd">0</b><span data-i18n="days">days</span></div><div><b id="ch">00</b><span data-i18n="hours">hours</span></div>
       <div><b id="cm">00</b><span data-i18n="mins">mins</span></div><div><b id="cs">00</b><span data-i18n="secs">secs</span></div>
     </div>
-    <a class="btn kes herocta" href="#baraat"><span data-i18n="cta">See all 6 celebrations</span> <span aria-hidden="true">↓</span></a>
+    <a class="btn kes herocta" href="#baraat"><span data-i18n="cta">See all 7 celebrations</span> <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
-
-
 <section class="band" id="baraat">
   <div class="wrap">
-    <div class="center"><h2 data-i18n="sec_title">The celebrations</h2><p class="lead" data-i18n="sec_lead">Six celebrations from 8 to 16 February. Scroll down and the baraat rides towards us.</p></div>
+    <div class="center"><h2 data-i18n="sec_title">The celebrations</h2><p class="lead" data-i18n="sec_lead">Seven celebrations from 7 to 18 February. The groom rides along with you as you scroll.</p></div>
     <div class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V15c0 3.3-2.7 6-6 6h-1.2c-1.7 0-3.3-.7-4.4-2l-3.3-3.8a1.5 1.5 0 0 1 2.2-2L9 15V11z" fill="currentColor"/></svg>
     <p data-i18n-html="hint"><b>Tap any card below</b> to see the time, place, directions and what to wear.</p></div>
     <div class="road" id="road">
-      <div class="lane"><div class="rider" id="rider"><img src="bride.webp" alt="Taniya, the bride"></div></div>
+      <div class="lane"><div class="rider" id="rider"><img src="groom.webp" alt="The groom on his ghodi"></div></div>
       <div id="stops"></div>
     </div>
   </div>
 </section>
 
-<section class="band tintband" id="gang" hidden>
+<section class="band tintband" id="gang">
   <div class="wrap center">
-    <h2 data-i18n="gang_title">Meet the bride's squad</h2>
-    <p class="lead" data-i18n="gang_lead">Taniya's people. Find them if you need anything.</p>
+    <h2 data-i18n="gang_title">Meet the groom's gang</h2>
+    <p class="lead" data-i18n="gang_lead">The people who'll be dancing in front of the ghodi. Find them if you need anything.</p>
     <div class="gang" id="gangList"></div>
   </div>
 </section>
 
 <section class="band" id="venue">
   <div class="wrap">
-    <div class="center"><h2 data-i18n="venue_title">Where to find us</h2><p class="lead" data-i18n="venue_lead">Two places, one big celebration. Here's what happens where, and how to get there.</p></div>
+    <div class="center"><h2 data-i18n="venue_title">Where to find us</h2><p class="lead" data-i18n="venue_lead">Three places, one big celebration. Tap a box to see what's happening there and how to get there.</p></div>
     <div class="vboxes" id="vboxes"></div>
   </div>
 </section>
@@ -542,7 +513,7 @@ span.vname::after{content:none!important}
 <section class="band" id="blessings">
   <div class="wrap center">
     <h2 data-i18n="bless_title">Shower your blessings</h2>
-    <p class="lead"><span class="hi">आशीर्वाद</span> <span data-i18n="bless_lead">Write a few words for Taniya &amp; Sahil.</span></p>
+    <p class="lead"><span class="hi">आशीर्वाद</span> <span data-i18n="bless_lead">Write a few words for Sahil &amp; Saanvi.</span></p>
     <div class="bwall" aria-label="Blessings">
       <div class="bwtrack" id="bwTrack"></div>
     </div>
@@ -568,14 +539,14 @@ span.vname::after{content:none!important}
 </section>
 
 <footer>
-  <h2 id="ft">Taniya &amp; Sahil</h2>
+  <h2 id="ft">Sahil &amp; Saanvi</h2>
   <p class="hi" style="font-size:22px;margin:6px 0">आपकी उपस्थिति ही हमारा आशीर्वाद है</p>
-  <p data-i18n="footer">With love from Taniya's family.</p>
+  <p data-i18n="footer">With love from the Manhas family.</p>
 </footer>
 
 <script>
 {
-const CFG={groom:"Sahil",bride:"Taniya",
+const CFG={groom:"Sahil",bride:"Saanvi",
   baraat:"2027-02-16T00:00:00+05:30",whatsapp:"",
   rsvpBy:"15 January 2027"};
 
@@ -596,45 +567,51 @@ const SONGS={
   baraat:   {file:"songs/baraat.mp3",    title:""},
   reception:{file:"songs/reception.mp3", title:""}
 };
-const PLACES={home:{n:"Home",s:"Taniya's home, Jammu",addr:"Vill. Nathwal, P/O Rajinderpura, Sub-district Vijaypur, District Samba, Jammu, J&K",u:"https://www.google.com/maps/search/?api=1&query=Nathwal%2C%20Vijaypur%2C%20Samba%2C%20Jammu%20and%20Kashmir"},baraat:{n:"Sunny Green Orchid",s:"Welcoming the baraat: milni, jaimala and pheras",u:"https://www.google.com/maps/place//data=!4m2!3m1!1s0x391e9dfbf4bc575f:0xe8a06e37ea00ce0b"}};
+const PLACES={home:{n:"Home",s:"Groom's home, Jammu",u:"https://maps.app.goo.gl/eb2r1aguMCRMaXKEA"},baraat:{n:"Sunny Green Orchid",s:"Baraat, milni, jaimala and pheras",u:"https://www.google.com/maps/place//data=!4m2!3m1!1s0x391e9dfbf4bc575f:0xe8a06e37ea00ce0b"},reception:{n:"The Kangra Fort",s:"Reception dinner",u:"https://maps.app.goo.gl/NZ541oDmdAypymnw6"}};
 const events=[
-  {d:8,wk:"Mon",pl:"home",n:"Satsang",t:"11:00",te:"15:00",img:"bride-satsang.webp",img2:"ganesha.webp",h:"सत्संग",c:"#d9a530",tune:"satsang",tn:"Bhajan of light",
+  {d:7,wk:"Sun",pl:"home",n:"Satsang",t:"12:00",img:"ganesha.webp",h:"सत्संग",c:"#d9a530",tune:"satsang",tn:"Bhajan of light",
    one:"A peaceful afternoon of bhajans and blessings to begin the celebrations.",
-   about:"We begin with gratitude. Family and friends gather for satsang: devotional songs, prayers and the blessings of our elders for Taniya, followed by prasad together.",
-   exp:["Bhajans and kirtan with the family", "Blessings from elders for Taniya", "Prasad and langar-style lunch"],
+   about:"We begin with gratitude. Family and friends gather for satsang: devotional songs, prayers and the blessings of our elders, followed by prasad together.",
+   exp:["Bhajans and kirtan with the family","Blessings from elders for Sahil","Prasad and langar-style dinner"],
    dress:{sw:[["#ffffff","White"],["#f3ead7","Ivory"],["#f6d7c3","Peach"],["#d6e8d4","Mint"]],tip:"Soft whites and gentle pastels. Simple suits, kurtas and sarees; a dupatta or scarf to cover the head is welcome."}},
-  {d:12,wk:"Fri",pl:"home",n:"Shagun",img:"shagun.webp",h:"शगुन",c:"#e0607e",tune:"shagun",tn:"Shagun shehnai",
-   one:"We go with shagun to bless Sahil and welcome him into our family.",
-   about:"Our family goes to Sahil's home with sweets, gifts and shagun. The tilak is applied, the two families embrace, and the wedding feels truly official.",
-   exp:["Tilak and shagun for Sahil", "Exchange of gifts and sweets", "Lunch with both families"],
+  {d:12,wk:"Fri",pl:"home",n:"Shagun",t:"11:30",img:"shagun.webp",h:"शगुन",c:"#e0607e",tune:"shagun",tn:"Shagun shehnai",
+   one:"Saanvi's family comes with shagun to bless the groom.",
+   about:"The bride's family arrives with sweets, gifts and shagun for Sahil. The tilak is applied, the families embrace, and the wedding feels truly official.",
+   exp:["Tilak and shagun ceremony","Exchange of gifts and sweets","Lunch with both families"],
    dress:{sw:[["#e85a8a","Rani pink"],["#f7b49a","Peach"],["#d9a83a","Gold"],["#9e1350","Wine"]],tip:"Festive pinks, peach and gold. Silk kurtas, anarkalis and sarees with traditional jewellery."}},
-  {d:14,wk:"Sun",pl:"home",n:"Cocktail night",t:"20:00",img:"bride-cocktail.webp",h:"कॉकटेल",c:"#1f5fae",tune:"cocktail",tn:"Cocktail groove",
-   one:"Music, mocktails and cocktails, and the first big dance floor of the week.",
-   about:"A night with a DJ, a bar, good food and all the friends and cousins who have waited all year for Taniya's wedding party.",
-   exp:["DJ and dance floor", "Cocktails, mocktails and live counters", "Surprise performances by the bride's squad"],
+  {d:12,wk:"Fri",pl:"home",n:"Cocktail night",t:"20:00",img:"cocktail.webp",h:"कॉकटेल",c:"#1f5fae",tune:"cocktail",tn:"Cocktail groove",
+   one:"Music, mocktails and cocktails, and the first dance floor of the week.",
+   about:"Once the shagun is done, the night begins. A DJ, a bar, good food and the friends and cousins who have waited all year for this party.",
+   exp:["DJ and dance floor","Cocktails, mocktails and live counters","Surprise performances by the groom's gang"],
    dress:{sw:[["#111111","Black"],["#1d2a5a","Midnight blue"],["#c0c4cc","Silver"],["#6a1b9a","Deep plum"]],tip:"Glam and Indo-western: sequins, shimmer, suits and cocktail gowns. Dark and metallic shades shine at night."}},
-  {d:15,wk:"Mon",pl:"home",n:"Mehndi",t:"16:00",img:"mehndi.webp",scene:"mehndibg",h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
-   one:"Henna for the bride, dholki, folk songs and a garden full of colour.",
-   about:"A relaxed, colourful day. Taniya's bridal mehndi, mehndi artists for everyone, dholki and folk songs sung by the aunties, and a few teasing songs about the groom.",
-   exp:["Bridal mehndi for Taniya", "Mehndi artists for all guests", "Dholki, folk songs and giddha"],
+  {d:14,wk:"Sun",pl:"home",n:"Mehndi",t:"19:00",h:"मेहंदी",c:"#5f9a3c",tune:"mehndi",tn:"Mehndi dholki",
+   one:"Henna, dholki, folk songs and a garden full of colour.",
+   about:"A relaxed, colourful afternoon. Mehndi artists for everyone, dholki and folk songs sung by the aunties, and a few songs dedicated to the groom-to-be.",
+   exp:["Mehndi artists for all guests","Dholki, folk songs and giddha","Chaat and street-food counters"],
    dress:{sw:[["#2f9a4a","Mehndi green"],["#8bc34a","Parrot green"],["#e0a800","Mustard"],["#ff7043","Coral"]],tip:"Bright greens, mustard and florals. Lehengas, sharara sets and printed kurtas. Light fabrics, since you'll be sitting for henna."}},
-  {d:16,wk:"Tue",pl:"home",n:"Saant",t:"07:00",img:"bride-saant.webp",h:"सांत",c:"#e6a817",tune:"saant",tn:"Saant folk beat",
-   one:"The traditional ubtan and haldi ritual for the bride, with folk songs.",
-   about:"An age-old family ritual on the morning of the wedding. Taniya is blessed with ubtan and haldi by the women of the family, while traditional songs are sung. Expect laughter and a lot of yellow.",
-   exp:["Ubtan and haldi for the bride", "Traditional folk songs", "Blessings and sweets"],
+  {d:15,wk:"Mon",pl:"home",n:"Saant",t:"11:00",img:"saant.webp",h:"सांत",c:"#e6a817",tune:"saant",tn:"Saant folk beat",
+   one:"The traditional ubtan and haldi ritual for the groom, with folk songs.",
+   about:"An age-old family ritual. The groom is blessed with ubtan and haldi by the women of the family, while traditional songs are sung. Expect laughter and a lot of yellow.",
+   exp:["Ubtan and haldi applied to the groom","Traditional folk songs","Blessings and sweets"],
    dress:{sw:[["#f6c400","Haldi yellow"],["#ffe27a","Butter yellow"],["#ffffff","White"],["#f28c28","Marigold"]],tip:"Yellow and white, ideally clothes you don't mind getting a little haldi on."}},
-  {d:16,wk:"Tue",pl:"baraat",n:"Baarat",t:"20:00",onw:true,img:"varmala.webp",noDress:true,h:"बारात",c:"#e8742c",tune:"baraat",tn:"Baarat dhol bhangra",
-   one:"The baraat arrives, and we welcome Sahil with milni, jaimala and pheras.",
-   about:"The big day. Sahil's baraat dances its way to the venue, our family welcomes them at the gate with the milni, and Taniya and Sahil exchange jaimalas before the pheras. Taniya's doli leaves at 6:00 am on Wednesday, 17 February.",
-   exp:["Welcoming the baraat and milni", "Jaimala and pheras", "Doli (vidaai): Wed 17 Feb, 6:00 am"],
-   dress:{sw:[["#f2771c","Kesariya"],["#2b5fb3","Royal blue"],["#b0164f","Magenta"],["#0b7a66","Emerald"]],tip:"Bright jewel tones and full traditional wear: sherwanis and kurtas with safas, lehengas and heavy sarees. Please leave bridal red to Taniya."}}
+  {d:16,wk:"Tue",pl:"baraat",n:"Baarat",t:"16:00",t2:"19:30",img:"baraat.webp",noDress:true,h:"बारात",c:"#e8742c",tune:"baraat",tn:"Baarat dhol bhangra",
+   one:"Sehra, ghodi, dhol and the whole family dancing to Saanvi's door.",
+   about:"The big day. The sehra is tied, safas are handed out, and Sahil mounts his ghodi. The baraat dances all the way to the venue for the milni, jaimala and pheras.",
+   exp:["Sehra bandi and safas for the men","Baarat procession with dhol and band","Milni, jaimala and pheras"],
+   dress:{sw:[["#f2771c","Kesariya"],["#2b5fb3","Royal blue"],["#b0164f","Magenta"],["#0b7a66","Emerald"]],tip:"Bright jewel tones and full traditional wear: sherwanis and kurtas with safas, lehengas and heavy sarees. Please leave bridal red to Saanvi."}},
+  {d:18,wk:"Thu",pl:"reception",n:"Reception",t:"20:00",img:"reception.webp",noDress:true,h:"रिसेप्शन",c:"#8a5cc9",tune:"reception",tn:"Reception waltz",
+   one:"Dinner and dancing to welcome Saanvi into the family.",
+   about:"An elegant evening to welcome the newlyweds. Dinner, toasts, music and one last dance before everyone heads home.",
+   exp:["Welcome of the couple","Dinner and speeches","Music and dancing"],
+   dress:{sw:[["#e6c98f","Champagne"],["#c7b3e6","Lilac"],["#a9c8e8","Powder blue"],["#f4c2c2","Blush"]],tip:"Elegant pastels and metallics: gowns, sarees, bandhgalas and suits."}}
 ];
 events.forEach(e=>{const s=SONGS[e.tune];if(s&&s.file){e.song=s.file;if(s.title)e.songTitle=s.title;}});
-const gang=[ /* add the bride's squad here when the photos arrive, e.g. {n:"Name",r:"Role",c:"#e0607e",img:"name.webp"} */ ];
+const gang=[
+  {n:"Chetan Manhas",r:"Chief of the dance floor",c:"#e0607e",img:"chetan.webp"},{n:"Abhishek Manhas",r:"Shoe-guard (joota chupai defence)",c:"#1f5fae",img:"abhishek.webp"},{n:"Rajat Sharma",r:"Head of sweets & snacks",c:"#5f9a3c",img:"rajat.webp"}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const I18N={"en": {"nav_events": "Events", "nav_gang": "Bride's squad", "nav_venue": "Venue", "nav_bless": "Send blessings", "music_on": "Music: on", "music_off": "Music: off", "greet": "With love, laughter & a lot of dhol", "dear": "Dear {n},", "sub": "Taniya's family invites you to celebrate with us · ", "days": "days", "hours": "hours", "mins": "mins", "secs": "secs", "cta": "See all 6 celebrations", "wishes_lbl": "Recent wishes", "wishes_empty": "Be the first to send your blessings to Taniya & Sahil ♥", "sec_title": "The celebrations", "sec_lead": "Six celebrations from 8 to 16 February. Scroll down and the baraat rides towards us.", "hint": "<b>Tap any card below</b> to see the time, place, directions and what to wear.", "view": "View details", "hide": "Hide details", "taphere": "Tap here", "date": "Date", "time": "Time", "place": "Place", "tba": "To be announced", "time_tba": "Time to be announced", "directions": "Directions", "now": "Now playing:", "pause": "Pause", "play": "Play", "cal": "+ Add to Google Calendar", "wear": "What to wear", "gang_title": "Meet the bride's squad", "gang_lead": "Taniya's people. Find them if you need anything.", "venue_title": "Where to find us", "venue_lead": "Two places, one big celebration. Here's what happens where, and how to get there.", "cel1": "celebration", "celN": "celebrations", "vtap": "Tap for details", "maps": "Open in Google Maps", "home": "Home", "vnote_home": "Most of the family functions happen at Taniya's home. Come early, stay late and eat well.", "vnote_baraat": "This is where we welcome the baraat for the milni, jaimala and pheras. Be there before the baraat arrives!", "vnote_reception": "An elegant evening to welcome the newlyweds.", "bless_title": "Shower your blessings", "bless_lead": "Write a few words for Taniya & Sahil. We'll keep every blessing and read them together after the wedding.", "your_name": "Your name", "your_bless": "Your blessing", "ph": "May your life together be full of love, laughter and happiness…", "send_bless": "Send my blessing ♥", "err_text": "Write a few words of blessing first.", "err_name": "Add your name so the couple knows who blessed them.", "with_love": "With love,", "wa_btn": "Send it to the couple on WhatsApp", "copy": "Copy blessing", "copied": "Copied ✓", "copy_no": "Copy not allowed here", "footer": "With love from Taniya's family.", "menu": "Menu", "lang_lbl": "Language", "sending": "Sending your blessing…", "sent_ok": "Thank you! Your blessing has reached Taniya & Sahil ♥", "sent_err": "Couldn't send it right now. Please use the WhatsApp button below.", "wait": "Please wait a minute before sending another blessing.", "wa_also": "Also send on WhatsApp", "wall_n": "{n} blessings so far – add yours below ♥", "wall_1": "1 blessing so far – add yours below ♥", "wall_empty": "No blessings yet. Be the first to bless Taniya & Sahil ♥", "more": "Read more", "less": "Show less", "you": "Your blessing", "sehra_t": "Sehra bandi", "depart_t": "Baarat leaves", "addr_soon": "Address coming soon", "st_kick": "Our story", "st_h1": "Some stories begin", "st_h2": "with a simple hello.", "st_lead": "Ours began with an introduction arranged by our families. Then came a year of long-distance calls, little everyday conversations, and a love that grew across the miles.", "st_c1": "Chapter one · Miles apart, hearts close", "st_lab": "From calls to together", "st_q": "Through many calls across the miles, an introduction arranged by our families became love. Then came the joy of meeting in person.", "st_c2": "Chapter two · Our first meet", "st_e1": "From an arranged introduction", "st_e2": "to a love we chose every day.", "nav_story": "Our story"}, "hi": {"nav_events": "कार्यक्रम", "nav_gang": "दुल्हन की सखियाँ", "nav_venue": "स्थान", "nav_bless": "आशीर्वाद भेजें", "music_on": "संगीत: चालू", "music_off": "संगीत: बंद", "greet": "प्यार, हँसी और ढेर सारे ढोल के साथ", "dear": "प्रिय {n},", "sub": "तानिया का परिवार आपको इस उत्सव में सादर आमंत्रित करता है · ", "days": "दिन", "hours": "घंटे", "mins": "मिनट", "secs": "सेकंड", "cta": "सभी 6 कार्यक्रम देखें", "wishes_lbl": "ताज़ा शुभकामनाएँ", "wishes_empty": "तानिया और साहिल को सबसे पहले आशीर्वाद भेजें ♥", "sec_title": "शुभ कार्यक्रम", "sec_lead": "8 से 16 फ़रवरी तक छह कार्यक्रम। नीचे स्क्रॉल करें, बारात हमारी ओर आ रही है।", "hint": "<b>नीचे किसी भी कार्ड पर टैप करें</b> और समय, स्थान, रास्ता और पहनावे की जानकारी देखें।", "view": "विवरण देखें", "hide": "विवरण छिपाएँ", "taphere": "यहाँ टैप करें", "date": "तारीख", "time": "समय", "place": "स्थान", "tba": "जल्द बताया जाएगा", "time_tba": "समय जल्द बताया जाएगा", "directions": "रास्ता देखें", "now": "अभी बज रहा है:", "pause": "रोकें", "play": "चलाएँ", "cal": "+ Google कैलेंडर में जोड़ें", "wear": "क्या पहनें", "gang_title": "मिलिए दुल्हन की सखियों से", "gang_lead": "तानिया के अपने लोग। किसी भी मदद के लिए इनसे मिलें।", "venue_title": "हमें कहाँ पाएँ", "venue_lead": "दो जगहें, एक बड़ा उत्सव। कहाँ क्या होगा और वहाँ कैसे पहुँचें, यहाँ देखें।", "cel1": "कार्यक्रम", "celN": "कार्यक्रम", "vtap": "विवरण के लिए टैप करें", "maps": "Google Maps में खोलें", "home": "घर", "vnote_home": "ज़्यादातर पारिवारिक कार्यक्रम तानिया के घर पर होंगे। जल्दी आएँ, देर तक रुकें और जी भर के खाएँ।", "vnote_baraat": "यहीं हम मिलनी, जयमाला और फेरों के लिए बारात का स्वागत करेंगे। बारात आने से पहले पहुँचें!", "vnote_reception": "नवविवाहित जोड़े के स्वागत की एक शानदार शाम।", "bless_title": "अपना आशीर्वाद दें", "bless_lead": "तानिया और साहिल के लिए कुछ शब्द लिखें। हम हर आशीर्वाद सँभालकर रखेंगे और शादी के बाद साथ बैठकर पढ़ेंगे।", "your_name": "आपका नाम", "your_bless": "आपका आशीर्वाद", "ph": "आपका जीवन प्यार, हँसी और खुशियों से भरा रहे…", "send_bless": "आशीर्वाद भेजें ♥", "err_text": "पहले आशीर्वाद के कुछ शब्द लिखें।", "err_name": "अपना नाम लिखें ताकि जोड़े को पता चले कि आशीर्वाद किसने भेजा।", "with_love": "प्यार सहित,", "wa_btn": "WhatsApp पर जोड़े को भेजें", "copy": "आशीर्वाद कॉपी करें", "copied": "कॉपी हो गया ✓", "copy_no": "यहाँ कॉपी नहीं हो सकता", "footer": "प्यार सहित, तानिया का परिवार।", "menu": "मेनू", "lang_lbl": "भाषा", "sending": "आपका आशीर्वाद भेजा जा रहा है…", "sent_ok": "धन्यवाद! आपका आशीर्वाद तानिया और साहिल तक पहुँच गया ♥", "sent_err": "अभी भेजा नहीं जा सका। कृपया नीचे WhatsApp बटन का उपयोग करें।", "wait": "दूसरा आशीर्वाद भेजने से पहले कृपया एक मिनट रुकें।", "wa_also": "WhatsApp पर भी भेजें", "wall_n": "अब तक {n} आशीर्वाद – नीचे अपना भी लिखें ♥", "wall_1": "अब तक 1 आशीर्वाद – नीचे अपना भी लिखें ♥", "wall_empty": "अभी तक कोई आशीर्वाद नहीं। तानिया और साहिल को सबसे पहले आशीर्वाद दें ♥", "more": "और पढ़ें", "less": "कम दिखाएँ", "you": "आपका आशीर्वाद", "sehra_t": "सेहरा बंदी", "depart_t": "बारात प्रस्थान", "addr_soon": "पता जल्द ही", "st_kick": "Our story", "st_h1": "कुछ कहानियाँ शुरू होती हैं", "st_h2": "एक सादे से हैलो से।", "st_lead": "हमारी कहानी परिवारों की करवाई एक मुलाक़ात से शुरू हुई। फिर आया दूर रहकर फ़ोन कॉल्स का एक साल, रोज़ की छोटी-छोटी बातें, और मीलों की दूरी में बढ़ता प्यार।", "st_c1": "पहला अध्याय · दूर रहकर भी दिल पास", "st_lab": "कॉल्स से साथ तक", "st_q": "मीलों दूर की अनगिनत कॉल्स में, परिवारों की करवाई मुलाक़ात प्यार बन गई। फिर आई आमने-सामने मिलने की खुशी।", "st_c2": "दूसरा अध्याय · हमारी पहली मुलाक़ात", "st_e1": "परिवारों की करवाई मुलाक़ात से", "st_e2": "उस प्यार तक जिसे हमने हर दिन चुना।", "nav_story": "हमारी कहानी"}, "de": {"nav_events": "Feiern", "nav_gang": "Freundinnen der Braut", "nav_venue": "Orte", "nav_bless": "Glückwünsche senden", "music_on": "Musik: an", "music_off": "Musik: aus", "greet": "Mit Liebe, Lachen und viel Dhol", "dear": "Hallo {n},", "sub": "Taniyas Familie lädt Sie herzlich ein, mit uns zu feiern · ", "days": "Tage", "hours": "Std.", "mins": "Min.", "secs": "Sek.", "cta": "Alle 6 Feiern ansehen", "wishes_lbl": "Neueste Glückwünsche", "wishes_empty": "Senden Sie als Erste/r Ihre Glückwünsche an Taniya & Sahil ♥", "sec_title": "Die Feierlichkeiten", "sec_lead": "Sechs Feiern vom 8. bis 16. Februar. Scrollen Sie nach unten – die Baraat kommt zu uns.", "hint": "<b>Tippen Sie auf eine Karte</b>, um Uhrzeit, Ort, Wegbeschreibung und Kleidungstipps zu sehen.", "view": "Details ansehen", "hide": "Details schließen", "taphere": "Hier tippen", "date": "Datum", "time": "Uhrzeit", "place": "Ort", "tba": "Wird noch bekannt gegeben", "time_tba": "Uhrzeit folgt", "directions": "Route", "now": "Läuft gerade:", "pause": "Pause", "play": "Abspielen", "cal": "+ Zum Google Kalender hinzufügen", "wear": "Was ziehe ich an?", "gang_title": "Die Freundinnen der Braut", "gang_lead": "Taniyas Liebsten. Bei Fragen einfach ansprechen.", "venue_title": "Hier finden Sie uns", "venue_lead": "Zwei Orte, ein großes Fest. Hier sehen Sie, was wo stattfindet und wie Sie hinkommen.", "cel1": "Feier", "celN": "Feiern", "vtap": "Für Details tippen", "maps": "In Google Maps öffnen", "home": "Zuhause", "vnote_home": "Die meisten Familienfeiern finden bei Taniya zu Hause statt. Früh kommen, lange bleiben, gut essen.", "vnote_baraat": "Hier empfangen wir die Baraat zu Milni, Jaimala und Pheras. Bitte vor der Ankunft der Baraat da sein!", "vnote_reception": "Ein eleganter Abend für das frisch vermählte Paar.", "bless_title": "Ihre Segenswünsche", "bless_lead": "Schreiben Sie ein paar Worte für Taniya & Sahil. Wir bewahren jeden Wunsch auf und lesen sie nach der Hochzeit gemeinsam.", "your_name": "Ihr Name", "your_bless": "Ihr Glückwunsch", "ph": "Möge euer gemeinsames Leben voller Liebe, Lachen und Glück sein…", "send_bless": "Glückwunsch senden ♥", "err_text": "Bitte schreiben Sie zuerst ein paar Worte.", "err_name": "Bitte geben Sie Ihren Namen an, damit das Paar weiß, von wem der Wunsch ist.", "with_love": "In Liebe,", "wa_btn": "Per WhatsApp an das Paar senden", "copy": "Glückwunsch kopieren", "copied": "Kopiert ✓", "copy_no": "Kopieren hier nicht möglich", "footer": "Mit Liebe, Taniyas Familie.", "menu": "Menü", "lang_lbl": "Sprache", "sending": "Ihr Glückwunsch wird gesendet…", "sent_ok": "Danke! Ihr Glückwunsch ist bei Taniya & Sahil angekommen ♥", "sent_err": "Senden hat gerade nicht geklappt. Bitte nutzen Sie den WhatsApp-Button unten.", "wait": "Bitte warten Sie eine Minute, bevor Sie einen weiteren Wunsch senden.", "wa_also": "Auch per WhatsApp senden", "wall_n": "Schon {n} Glückwünsche – schreiben Sie unten Ihren ♥", "wall_1": "Schon 1 Glückwunsch – schreiben Sie unten Ihren ♥", "wall_empty": "Noch keine Glückwünsche. Seien Sie die/der Erste für Taniya & Sahil ♥", "more": "Weiterlesen", "less": "Weniger", "you": "Ihr Glückwunsch", "sehra_t": "Sehra Bandi", "depart_t": "Abfahrt der Baraat", "addr_soon": "Adresse folgt", "st_kick": "Unsere Geschichte", "st_h1": "Manche Geschichten beginnen", "st_h2": "mit einem einfachen Hallo.", "st_lead": "Unsere begann mit einem Kennenlernen, das unsere Familien arrangiert haben. Dann kam ein Jahr voller Fernbeziehungs-Telefonate, kleiner Alltagsgespräche und einer Liebe, die über die Entfernung wuchs.", "st_c1": "Kapitel eins · Weit weg, doch nah im Herzen", "st_lab": "Von Anrufen zu Zweisamkeit", "st_q": "In vielen Anrufen über die Entfernung wurde aus einem arrangierten Kennenlernen Liebe. Dann kam die Freude, uns endlich zu treffen.", "st_c2": "Kapitel zwei · Unser erstes Treffen", "st_e1": "Von einem arrangierten Kennenlernen", "st_e2": "zu einer Liebe, für die wir uns jeden Tag entscheiden.", "nav_story": "Unsere Geschichte"}};
-const EVT={"hi": [{"one": "भजन और आशीर्वाद की एक शांत दोपहर, उत्सवों की शुभ शुरुआत।", "about": "हम आभार के साथ शुरुआत करते हैं। परिवार और दोस्त सत्संग के लिए इकट्ठा होंगे: भजन, प्रार्थना और तानिया के लिए बड़ों का आशीर्वाद, फिर साथ में प्रसाद।", "exp": ["परिवार के साथ भजन और कीर्तन", "तानिया के लिए बड़ों का आशीर्वाद", "प्रसाद और लंगर जैसा भोजन"], "tip": "हल्के सफ़ेद और पेस्टल रंग। सादे सूट, कुर्ते और साड़ियाँ; सिर ढकने के लिए दुपट्टा या स्कार्फ़ ठीक रहेगा।", "sw": ["सफ़ेद", "आइवरी", "पीच", "मिंट"]}, {"one": "हम शगुन लेकर साहिल को आशीर्वाद देने और परिवार में उनका स्वागत करने जाते हैं।", "about": "हमारा परिवार मिठाइयाँ, उपहार और शगुन लेकर साहिल के घर जाता है। तिलक लगता है, दोनों परिवार गले मिलते हैं, और शादी सच में पक्की लगने लगती है।", "exp": ["साहिल का तिलक और शगुन", "उपहारों और मिठाइयों का आदान-प्रदान", "दोनों परिवारों के साथ भोजन"], "tip": "उत्सव वाले गुलाबी, पीच और सुनहरे रंग। सिल्क कुर्ते, अनारकली और साड़ियाँ, पारंपरिक गहनों के साथ।", "sw": ["रानी गुलाबी", "पीच", "सुनहरा", "वाइन"]}, {"one": "संगीत, मॉकटेल और कॉकटेल, और हफ़्ते का पहला बड़ा डांस फ़्लोर।", "about": "डीजे, बार, बढ़िया खाना और वो सारे दोस्त और कज़न जो पूरे साल से तानिया की शादी की पार्टी का इंतज़ार कर रहे थे।", "exp": ["डीजे और डांस फ़्लोर", "कॉकटेल, मॉकटेल और लाइव काउंटर", "दुल्हन की सखियों की सरप्राइज़ परफ़ॉर्मेंस"], "tip": "ग्लैम और इंडो-वेस्टर्न: सीक्विन, चमक, सूट और कॉकटेल गाउन। रात में गहरे और मेटैलिक रंग खूब जँचते हैं।", "sw": ["काला", "गहरा नीला", "चाँदी", "गहरा बैंगनी"]}, {"one": "दुल्हन की मेहंदी, ढोलकी, लोकगीत और रंगों से भरा बगीचा।", "about": "एक आरामदायक, रंगीन दिन। तानिया की दुल्हन वाली मेहंदी, सबके लिए मेहंदी, आंटियों के गाए लोकगीत और दूल्हे पर कुछ छेड़छाड़ वाले गाने।", "exp": ["तानिया की दुल्हन मेहंदी", "सभी मेहमानों के लिए मेहंदी", "ढोलकी, लोकगीत और गिद्धा"], "tip": "चटक हरे, सरसों पीले और फूलों वाले प्रिंट। लहंगे, शरारा और प्रिंटेड कुर्ते। हल्के कपड़े पहनें, क्योंकि मेहंदी के लिए देर तक बैठना होगा।", "sw": ["मेहंदी हरा", "तोता हरा", "सरसों पीला", "कोरल"]}, {"one": "दुल्हन के लिए उबटन और हल्दी की पारंपरिक रस्म, लोकगीतों के साथ।", "about": "शादी की सुबह एक पुरानी पारिवारिक रस्म। परिवार की महिलाएँ पारंपरिक गीत गाते हुए तानिया को उबटन और हल्दी लगाती हैं। खूब हँसी और ढेर सारा पीला रंग!", "exp": ["दुल्हन को उबटन और हल्दी", "पारंपरिक लोकगीत", "आशीर्वाद और मिठाइयाँ"], "tip": "पीला और सफ़ेद, ऐसे कपड़े जिन पर थोड़ी हल्दी लग जाए तो चिंता न हो।", "sw": ["हल्दी पीला", "हल्का पीला", "सफ़ेद", "गेंदा"]}, {"one": "बारात आती है, और हम मिलनी, जयमाला और फेरों के साथ साहिल का स्वागत करते हैं।", "about": "बड़ा दिन। साहिल की बारात नाचते-गाते स्थल तक पहुँचती है, हमारा परिवार द्वार पर मिलनी से स्वागत करता है, फिर जयमाला और फेरे। तानिया की डोली बुधवार, 17 फ़रवरी को सुबह 6:00 बजे विदा होगी।", "exp": ["बारात का स्वागत और मिलनी", "जयमाला और फेरे", "डोली (विदाई): बुध 17 फ़र., सुबह 6:00"]}], "de": [{"one": "Ein ruhiger Nachmittag mit Bhajans und Segenswünschen zum Auftakt der Feiern.", "about": "Wir beginnen mit Dankbarkeit. Familie und Freunde kommen zum Satsang zusammen: Andachtslieder, Gebete und der Segen der Älteren für Taniya, danach gemeinsames Prasad.", "exp": ["Bhajans und Kirtan mit der Familie", "Segen der Älteren für Taniya", "Prasad und Mittagessen im Langar-Stil"], "tip": "Sanftes Weiß und zarte Pastelltöne. Schlichte Anzüge, Kurtas und Saris; ein Tuch oder Schal zum Bedecken des Kopfes ist willkommen.", "sw": ["Weiß", "Elfenbein", "Pfirsich", "Mint"]}, {"one": "Wir bringen Shagun, um Sahil zu segnen und in unserer Familie willkommen zu heißen.", "about": "Unsere Familie besucht Sahil mit Süßigkeiten, Geschenken und Shagun. Das Tilak wird aufgetragen, die Familien umarmen sich, und die Hochzeit fühlt sich offiziell an.", "exp": ["Tilak und Shagun für Sahil", "Austausch von Geschenken und Süßigkeiten", "Essen mit beiden Familien"], "tip": "Festliches Rosa, Pfirsich und Gold. Seiden-Kurtas, Anarkalis und Saris mit traditionellem Schmuck.", "sw": ["Pink", "Pfirsich", "Gold", "Weinrot"]}, {"one": "Musik, Mocktails und Cocktails – und die erste große Tanzfläche der Woche.", "about": "Ein Abend mit DJ, Bar, gutem Essen und all den Freunden und Cousins, die das ganze Jahr auf Taniyas Hochzeitsparty gewartet haben.", "exp": ["DJ und Tanzfläche", "Cocktails, Mocktails und Live-Stationen", "Überraschungsauftritte der Freundinnen der Braut"], "tip": "Glamourös und indo-westlich: Pailletten, Glanz, Anzüge und Cocktailkleider. Dunkle und metallische Töne strahlen am Abend.", "sw": ["Schwarz", "Nachtblau", "Silber", "Pflaume"]}, {"one": "Henna für die Braut, Dholki, Volkslieder und ein Garten voller Farben.", "about": "Ein entspannter, bunter Tag. Taniyas Braut-Henna, Henna für alle, Dholki und Volkslieder der Tanten und ein paar neckende Lieder über den Bräutigam.", "exp": ["Braut-Henna für Taniya", "Henna für alle Gäste", "Dholki, Volkslieder und Giddha"], "tip": "Kräftiges Grün, Senfgelb und Blumenmuster. Lehengas, Sharara-Sets und bedruckte Kurtas. Leichte Stoffe, da man fürs Henna länger sitzt.", "sw": ["Henna-Grün", "Papageiengrün", "Senfgelb", "Koralle"]}, {"one": "Das traditionelle Ubtan- und Haldi-Ritual für die Braut, mit Volksliedern.", "about": "Ein altes Familienritual am Morgen der Hochzeit. Die Frauen der Familie tragen Taniya Ubtan und Kurkuma (Haldi) auf und singen traditionelle Lieder. Viel Lachen und viel Gelb!", "exp": ["Ubtan und Haldi für die Braut", "Traditionelle Volkslieder", "Segen und Süßigkeiten"], "tip": "Gelb und Weiß – am besten Kleidung, die ein bisschen Kurkuma abbekommen darf.", "sw": ["Kurkumagelb", "Buttergelb", "Weiß", "Ringelblume"]}, {"one": "Die Baraat kommt, und wir empfangen Sahil mit Milni, Jaimala und Pheras.", "about": "Der große Tag. Sahils Baraat tanzt zum Festort, unsere Familie empfängt sie am Tor mit der Milni, dann folgen Jaimala und die Pheras. Taniyas Doli (Abschied) ist am Mittwoch, 17. Februar, um 6:00 Uhr.", "exp": ["Empfang der Baraat und Milni", "Jaimala und Pheras (Trauung)", "Doli (Vidaai): Mi., 17. Feb., 6:00 Uhr"]}]};
+const I18N={"en": {"nav_events": "Events", "nav_gang": "Groom's gang", "nav_venue": "Venue", "nav_bless": "Send blessings", "music_on": "Music: on", "music_off": "Music: off", "greet": "With love, laughter & a lot of dhol", "dear": "Dear {n},", "sub": "The groom's family invites you to ride with the baraat · ", "days": "days", "hours": "hours", "mins": "mins", "secs": "secs", "cta": "See all 7 celebrations", "wishes_lbl": "Recent wishes", "wishes_empty": "Be the first to send your blessings to Sahil & Saanvi ♥", "sec_title": "The celebrations", "sec_lead": "Seven celebrations from 7 to 18 February. The groom rides along with you as you scroll.", "hint": "<b>Tap any card below</b> to see the time, place, directions and what to wear.", "view": "View details", "hide": "Hide details", "taphere": "Tap here", "date": "Date", "time": "Time", "place": "Place", "tba": "To be announced", "time_tba": "Time to be announced", "directions": "Directions", "now": "Now playing:", "pause": "Pause", "play": "Play", "cal": "+ Add to Google Calendar", "wear": "What to wear", "gang_title": "Meet the groom's gang", "gang_lead": "The people who'll be dancing in front of the ghodi. Find them if you need anything.", "venue_title": "Where to find us", "venue_lead": "Three places, one big celebration. Here's what happens where, and how to get there.", "cel1": "celebration", "celN": "celebrations", "vtap": "Tap for details", "maps": "Open in Google Maps", "home": "Home", "vnote_home": "Most of the family functions happen at home. Come early, stay late and eat well.", "vnote_baraat": "The baraat dances to this venue for the milni, jaimala and pheras. Comfortable shoes recommended: the road is long and the dhol is loud.", "vnote_reception": "An elegant evening to welcome the newlyweds.", "bless_title": "Shower your blessings", "bless_lead": "Write a few words for Sahil & Saanvi. We'll keep every blessing and read them together after the wedding.", "your_name": "Your name", "your_bless": "Your blessing", "ph": "May your life together be full of love, laughter and long baraat dances…", "send_bless": "Send my blessing ♥", "err_text": "Write a few words of blessing first.", "err_name": "Add your name so the couple knows who blessed them.", "with_love": "With love,", "wa_btn": "Send it to the couple on WhatsApp", "copy": "Copy blessing", "copied": "Copied ✓", "copy_no": "Copy not allowed here", "footer": "With love from the Manhas family.", "menu": "Menu", "lang_lbl": "Language", "sending": "Sending your blessing…", "sent_ok": "Thank you! Your blessing has reached Sahil & Saanvi ♥", "sent_err": "Couldn't send it right now. Please use the WhatsApp button below.", "wait": "Please wait a minute before sending another blessing.", "wa_also": "Also send on WhatsApp", "wall_n": "{n} blessings so far – add yours below ♥", "wall_1": "1 blessing so far – add yours below ♥", "wall_empty": "No blessings yet. Be the first to bless Sahil & Saanvi ♥", "more": "Read more", "less": "Show less", "you": "Your blessing", "sehra_t": "Sehra bandi", "depart_t": "Baarat leaves"}, "hi": {"nav_events": "कार्यक्रम", "nav_gang": "दूल्हे की टोली", "nav_venue": "स्थान", "nav_bless": "आशीर्वाद भेजें", "music_on": "संगीत: चालू", "music_off": "संगीत: बंद", "greet": "प्यार, हँसी और ढेर सारे ढोल के साथ", "dear": "प्रिय {n},", "sub": "वर पक्ष आपको बारात में शामिल होने के लिए सादर आमंत्रित करता है · ", "days": "दिन", "hours": "घंटे", "mins": "मिनट", "secs": "सेकंड", "cta": "सभी 7 कार्यक्रम देखें", "wishes_lbl": "ताज़ा शुभकामनाएँ", "wishes_empty": "साहिल और सान्वी को सबसे पहले आशीर्वाद भेजें ♥", "sec_title": "शुभ कार्यक्रम", "sec_lead": "7 से 18 फ़रवरी तक सात कार्यक्रम। जैसे-जैसे आप नीचे जाएँगे, दूल्हा घोड़ी पर आपके साथ चलेगा।", "hint": "<b>नीचे किसी भी कार्ड पर टैप करें</b> और समय, स्थान, रास्ता और पहनावे की जानकारी देखें।", "view": "विवरण देखें", "hide": "विवरण छिपाएँ", "taphere": "यहाँ टैप करें", "date": "तारीख", "time": "समय", "place": "स्थान", "tba": "जल्द बताया जाएगा", "time_tba": "समय जल्द बताया जाएगा", "directions": "रास्ता देखें", "now": "अभी बज रहा है:", "pause": "रोकें", "play": "चलाएँ", "cal": "+ Google कैलेंडर में जोड़ें", "wear": "क्या पहनें", "gang_title": "मिलिए दूल्हे की टोली से", "gang_lead": "ये लोग घोड़ी के आगे नाचेंगे। किसी भी मदद के लिए इनसे मिलें।", "venue_title": "हमें कहाँ पाएँ", "venue_lead": "तीन जगहें, एक बड़ा उत्सव। कहाँ क्या होगा और वहाँ कैसे पहुँचें, यहाँ देखें।", "cel1": "कार्यक्रम", "celN": "कार्यक्रम", "vtap": "विवरण के लिए टैप करें", "maps": "Google Maps में खोलें", "home": "घर", "vnote_home": "ज़्यादातर पारिवारिक कार्यक्रम घर पर होंगे। जल्दी आएँ, देर तक रुकें और जी भर के खाएँ।", "vnote_baraat": "बारात नाचते हुए इसी स्थल पर मिलनी, जयमाला और फेरों के लिए पहुँचेगी। आरामदायक जूते पहनें: रास्ता लंबा है और ढोल तेज़!", "vnote_reception": "नवविवाहित जोड़े के स्वागत की एक शानदार शाम।", "bless_title": "अपना आशीर्वाद दें", "bless_lead": "साहिल और सान्वी के लिए कुछ शब्द लिखें। हम हर आशीर्वाद सँभालकर रखेंगे और शादी के बाद साथ बैठकर पढ़ेंगे।", "your_name": "आपका नाम", "your_bless": "आपका आशीर्वाद", "ph": "आपका जीवन प्यार, हँसी और खुशियों से भरा रहे…", "send_bless": "आशीर्वाद भेजें ♥", "err_text": "पहले आशीर्वाद के कुछ शब्द लिखें।", "err_name": "अपना नाम लिखें ताकि जोड़े को पता चले कि आशीर्वाद किसने भेजा।", "with_love": "प्यार सहित,", "wa_btn": "WhatsApp पर जोड़े को भेजें", "copy": "आशीर्वाद कॉपी करें", "copied": "कॉपी हो गया ✓", "copy_no": "यहाँ कॉपी नहीं हो सकता", "footer": "मन्हास परिवार की ओर से प्यार सहित।", "menu": "मेनू", "lang_lbl": "भाषा", "sending": "आपका आशीर्वाद भेजा जा रहा है…", "sent_ok": "धन्यवाद! आपका आशीर्वाद साहिल और सान्वी तक पहुँच गया ♥", "sent_err": "अभी भेजा नहीं जा सका। कृपया नीचे WhatsApp बटन का उपयोग करें।", "wait": "दूसरा आशीर्वाद भेजने से पहले कृपया एक मिनट रुकें।", "wa_also": "WhatsApp पर भी भेजें", "wall_n": "अब तक {n} आशीर्वाद – नीचे अपना भी लिखें ♥", "wall_1": "अब तक 1 आशीर्वाद – नीचे अपना भी लिखें ♥", "wall_empty": "अभी तक कोई आशीर्वाद नहीं। साहिल और सान्वी को सबसे पहले आशीर्वाद दें ♥", "more": "और पढ़ें", "less": "कम दिखाएँ", "you": "आपका आशीर्वाद", "sehra_t": "सेहरा बंदी", "depart_t": "बारात प्रस्थान"}, "de": {"nav_events": "Feiern", "nav_gang": "Die Jungs", "nav_venue": "Orte", "nav_bless": "Glückwünsche senden", "music_on": "Musik: an", "music_off": "Musik: aus", "greet": "Mit Liebe, Lachen und viel Dhol", "dear": "Hallo {n},", "sub": "Die Familie des Bräutigams lädt Sie herzlich ein, mit der Baraat zu feiern · ", "days": "Tage", "hours": "Std.", "mins": "Min.", "secs": "Sek.", "cta": "Alle 7 Feiern ansehen", "wishes_lbl": "Neueste Glückwünsche", "wishes_empty": "Senden Sie als Erste/r Ihre Glückwünsche an Sahil & Saanvi ♥", "sec_title": "Die Feierlichkeiten", "sec_lead": "Sieben Feiern vom 7. bis 18. Februar. Beim Scrollen reitet der Bräutigam mit Ihnen mit.", "hint": "<b>Tippen Sie auf eine Karte</b>, um Uhrzeit, Ort, Wegbeschreibung und Kleidungstipps zu sehen.", "view": "Details ansehen", "hide": "Details schließen", "taphere": "Hier tippen", "date": "Datum", "time": "Uhrzeit", "place": "Ort", "tba": "Wird noch bekannt gegeben", "time_tba": "Uhrzeit folgt", "directions": "Route", "now": "Läuft gerade:", "pause": "Pause", "play": "Abspielen", "cal": "+ Zum Google Kalender hinzufügen", "wear": "Was ziehe ich an?", "gang_title": "Die Jungs des Bräutigams", "gang_lead": "Sie tanzen vor dem Pferd des Bräutigams. Bei Fragen einfach ansprechen.", "venue_title": "Hier finden Sie uns", "venue_lead": "Drei Orte, ein großes Fest. Hier sehen Sie, was wo stattfindet und wie Sie hinkommen.", "cel1": "Feier", "celN": "Feiern", "vtap": "Für Details tippen", "maps": "In Google Maps öffnen", "home": "Zuhause", "vnote_home": "Die meisten Familienfeiern finden bei uns zu Hause statt. Früh kommen, lange bleiben, gut essen.", "vnote_baraat": "Die Baraat tanzt zu diesem Ort für Milni, Jaimala und Pheras. Bequeme Schuhe empfohlen: Der Weg ist lang und der Dhol laut.", "vnote_reception": "Ein eleganter Abend für das frisch vermählte Paar.", "bless_title": "Ihre Segenswünsche", "bless_lead": "Schreiben Sie ein paar Worte für Sahil & Saanvi. Wir bewahren jeden Wunsch auf und lesen sie nach der Hochzeit gemeinsam.", "your_name": "Ihr Name", "your_bless": "Ihr Glückwunsch", "ph": "Möge euer gemeinsames Leben voller Liebe, Lachen und langer Baraat-Tänze sein…", "send_bless": "Glückwunsch senden ♥", "err_text": "Bitte schreiben Sie zuerst ein paar Worte.", "err_name": "Bitte geben Sie Ihren Namen an, damit das Paar weiß, von wem der Wunsch ist.", "with_love": "In Liebe,", "wa_btn": "Per WhatsApp an das Paar senden", "copy": "Glückwunsch kopieren", "copied": "Kopiert ✓", "copy_no": "Kopieren hier nicht möglich", "footer": "Mit Liebe, Familie Manhas.", "menu": "Menü", "lang_lbl": "Sprache", "sending": "Ihr Glückwunsch wird gesendet…", "sent_ok": "Danke! Ihr Glückwunsch ist bei Sahil & Saanvi angekommen ♥", "sent_err": "Senden hat gerade nicht geklappt. Bitte nutzen Sie den WhatsApp-Button unten.", "wait": "Bitte warten Sie eine Minute, bevor Sie einen weiteren Wunsch senden.", "wa_also": "Auch per WhatsApp senden", "wall_n": "Schon {n} Glückwünsche – schreiben Sie unten Ihren ♥", "wall_1": "Schon 1 Glückwunsch – schreiben Sie unten Ihren ♥", "wall_empty": "Noch keine Glückwünsche. Seien Sie die/der Erste für Sahil & Saanvi ♥", "more": "Weiterlesen", "less": "Weniger", "you": "Ihr Glückwunsch", "sehra_t": "Sehra Bandi", "depart_t": "Abfahrt der Baarat"}};
+const EVT={"hi": [{"one": "भजन और आशीर्वाद की एक शांत दोपहर, उत्सवों की शुभ शुरुआत।", "about": "हम आभार के साथ शुरुआत करते हैं। परिवार और दोस्त सत्संग के लिए इकट्ठा होंगे: भजन, प्रार्थना और बड़ों का आशीर्वाद, फिर साथ में प्रसाद।", "exp": ["परिवार के साथ भजन और कीर्तन", "साहिल के लिए बड़ों का आशीर्वाद", "प्रसाद और लंगर जैसा भोजन"], "tip": "हल्के सफ़ेद और पेस्टल रंग। सादे सूट, कुर्ते और साड़ियाँ; सिर ढकने के लिए दुपट्टा या स्कार्फ़ ठीक रहेगा।", "sw": ["सफ़ेद", "आइवरी", "पीच", "मिंट"]}, {"one": "सान्वी का परिवार शगुन लेकर दूल्हे को आशीर्वाद देने आता है।", "about": "दुल्हन का परिवार साहिल के लिए मिठाइयाँ, उपहार और शगुन लेकर आता है। तिलक लगता है, दोनों परिवार गले मिलते हैं, और शादी सच में पक्की लगने लगती है।", "exp": ["तिलक और शगुन की रस्म", "उपहारों और मिठाइयों का आदान-प्रदान", "दोनों परिवारों के साथ दोपहर का भोजन"], "tip": "उत्सव वाले गुलाबी, पीच और सुनहरे रंग। सिल्क कुर्ते, अनारकली और साड़ियाँ, पारंपरिक गहनों के साथ।", "sw": ["रानी गुलाबी", "पीच", "सुनहरा", "वाइन"]}, {"one": "संगीत, मॉकटेल और कॉकटेल, और हफ़्ते का पहला डांस फ़्लोर।", "about": "शगुन के बाद रात शुरू होती है। डीजे, बार, बढ़िया खाना और वो दोस्त और कज़न जो पूरे साल से इस पार्टी का इंतज़ार कर रहे थे।", "exp": ["डीजे और डांस फ़्लोर", "कॉकटेल, मॉकटेल और लाइव काउंटर", "दूल्हे की टोली की सरप्राइज़ परफ़ॉर्मेंस"], "tip": "ग्लैम और इंडो-वेस्टर्न: सीक्विन, चमक, सूट और कॉकटेल गाउन। रात में गहरे और मेटैलिक रंग खूब जँचते हैं।", "sw": ["काला", "गहरा नीला", "चाँदी", "गहरा बैंगनी"]}, {"one": "मेहंदी, ढोलकी, लोकगीत और रंगों से भरा बगीचा।", "about": "एक आरामदायक, रंगीन दोपहर। सबके लिए मेहंदी, ढोलकी और आंटियों के गाए लोकगीत, और होने वाले दूल्हे के नाम कुछ गाने।", "exp": ["सभी मेहमानों के लिए मेहंदी", "ढोलकी, लोकगीत और गिद्धा", "चाट और स्ट्रीट-फ़ूड काउंटर"], "tip": "चटक हरे, सरसों पीले और फूलों वाले प्रिंट। लहंगे, शरारा और प्रिंटेड कुर्ते। हल्के कपड़े पहनें, क्योंकि मेहंदी के लिए देर तक बैठना होगा।", "sw": ["मेहंदी हरा", "तोता हरा", "सरसों पीला", "कोरल"]}, {"one": "दूल्हे के लिए उबटन और हल्दी की पारंपरिक रस्म, लोकगीतों के साथ।", "about": "एक पुरानी पारिवारिक रस्म। परिवार की महिलाएँ पारंपरिक गीत गाते हुए दूल्हे को उबटन और हल्दी लगाती हैं। खूब हँसी और ढेर सारा पीला रंग!", "exp": ["दूल्हे को उबटन और हल्दी", "पारंपरिक लोकगीत", "आशीर्वाद और मिठाइयाँ"], "tip": "पीला और सफ़ेद, ऐसे कपड़े जिन पर थोड़ी हल्दी लग जाए तो चिंता न हो।", "sw": ["हल्दी पीला", "हल्का पीला", "सफ़ेद", "गेंदा"]}, {"one": "सेहरा, घोड़ी, ढोल और पूरा परिवार नाचते हुए सान्वी के द्वार तक।", "about": "बड़ा दिन। सेहरा बँधता है, साफ़े बँटते हैं, और साहिल घोड़ी पर चढ़ते हैं। बारात नाचते-गाते मिलनी, जयमाला और फेरों के लिए स्थल तक जाती है।", "exp": ["सेहरा बंदी और पुरुषों के लिए साफ़े", "ढोल और बैंड के साथ बारात", "मिलनी, जयमाला और फेरे"]}, {"one": "सान्वी के परिवार में स्वागत के लिए डिनर और डांस।", "about": "नवविवाहित जोड़े के स्वागत की एक शानदार शाम। डिनर, शुभकामनाएँ, संगीत और घर लौटने से पहले एक आख़िरी डांस।", "exp": ["जोड़े का स्वागत", "डिनर और भाषण", "संगीत और डांस"]}], "de": [{"one": "Ein ruhiger Nachmittag mit Bhajans und Segenswünschen zum Auftakt der Feiern.", "about": "Wir beginnen mit Dankbarkeit. Familie und Freunde kommen zum Satsang zusammen: Andachtslieder, Gebete und der Segen der Älteren, danach gemeinsames Prasad.", "exp": ["Bhajans und Kirtan mit der Familie", "Segen der Älteren für Sahil", "Prasad und Abendessen im Langar-Stil"], "tip": "Sanftes Weiß und zarte Pastelltöne. Schlichte Anzüge, Kurtas und Saris; ein Tuch oder Schal zum Bedecken des Kopfes ist willkommen.", "sw": ["Weiß", "Elfenbein", "Pfirsich", "Mint"]}, {"one": "Saanvis Familie kommt mit Shagun, um den Bräutigam zu segnen.", "about": "Die Familie der Braut bringt Süßigkeiten, Geschenke und Shagun für Sahil. Das Tilak wird aufgetragen, die Familien umarmen sich, und die Hochzeit fühlt sich offiziell an.", "exp": ["Tilak- und Shagun-Zeremonie", "Austausch von Geschenken und Süßigkeiten", "Mittagessen mit beiden Familien"], "tip": "Festliches Rosa, Pfirsich und Gold. Seiden-Kurtas, Anarkalis und Saris mit traditionellem Schmuck.", "sw": ["Pink", "Pfirsich", "Gold", "Weinrot"]}, {"one": "Musik, Mocktails und Cocktails – und die erste Tanzfläche der Woche.", "about": "Nach dem Shagun beginnt die Nacht. DJ, Bar, gutes Essen und Freunde und Cousins, die das ganze Jahr auf diese Party gewartet haben.", "exp": ["DJ und Tanzfläche", "Cocktails, Mocktails und Live-Stationen", "Überraschungsauftritte der Jungs"], "tip": "Glamourös und indo-westlich: Pailletten, Glanz, Anzüge und Cocktailkleider. Dunkle und metallische Töne strahlen am Abend.", "sw": ["Schwarz", "Nachtblau", "Silber", "Pflaume"]}, {"one": "Henna, Dholki, Volkslieder und ein Garten voller Farben.", "about": "Ein entspannter, bunter Nachmittag. Henna für alle, Dholki und Volkslieder der Tanten und ein paar Lieder für den Bräutigam.", "exp": ["Henna für alle Gäste", "Dholki, Volkslieder und Giddha", "Chaat- und Streetfood-Stände"], "tip": "Kräftiges Grün, Senfgelb und Blumenmuster. Lehengas, Sharara-Sets und bedruckte Kurtas. Leichte Stoffe, da man fürs Henna länger sitzt.", "sw": ["Henna-Grün", "Papageiengrün", "Senfgelb", "Koralle"]}, {"one": "Das traditionelle Ubtan- und Haldi-Ritual für den Bräutigam, mit Volksliedern.", "about": "Ein altes Familienritual. Die Frauen der Familie tragen dem Bräutigam Ubtan und Kurkuma (Haldi) auf und singen traditionelle Lieder. Viel Lachen und viel Gelb!", "exp": ["Ubtan und Haldi für den Bräutigam", "Traditionelle Volkslieder", "Segen und Süßigkeiten"], "tip": "Gelb und Weiß – am besten Kleidung, die ein bisschen Kurkuma abbekommen darf.", "sw": ["Kurkumagelb", "Buttergelb", "Weiß", "Ringelblume"]}, {"one": "Sehra, Pferd, Dhol und die ganze Familie tanzt bis zu Saanvis Tür.", "about": "Der große Tag. Der Sehra wird gebunden, Turbane (Safas) werden verteilt und Sahil steigt aufs Pferd. Die Baraat tanzt bis zum Festort – zu Milni, Jaimala und den Pheras.", "exp": ["Sehra Bandi und Safas für die Männer", "Baraat-Umzug mit Dhol und Band", "Milni, Jaimala und Pheras (Trauung)"]}, {"one": "Abendessen und Tanz, um Saanvi in der Familie willkommen zu heißen.", "about": "Ein eleganter Abend für das frisch vermählte Paar. Abendessen, Reden, Musik und ein letzter Tanz, bevor alle nach Hause gehen.", "exp": ["Empfang des Paares", "Abendessen und Reden", "Musik und Tanz"]}]};
 const TNT={"hi": ["प्रकाश का भजन", "शगुन शहनाई", "कॉकटेल ग्रूव", "मेहंदी ढोलकी", "सांत लोक धुन", "बारात ढोल भांगड़ा", "रिसेप्शन वॉल्ट्ज़"], "de": ["Bhajan des Lichts", "Shagun-Shehnai", "Cocktail-Groove", "Mehndi-Dholki", "Saant-Volksrhythmus", "Baraat: Dhol & Bhangra", "Empfangswalzer"]};
 const SONGT={"en": ["Satsang bhajan", "Shagun song", "Cocktail night party mix", "Mehndi song", "Saant song", "Baarat song", "Reception song"], "hi": ["सत्संग भजन", "शगुन गीत", "कॉकटेल पार्टी मिक्स", "मेहंदी गीत", "सांत गीत", "बारात गीत", "रिसेप्शन गीत"], "de": ["Satsang-Bhajan", "Shagun-Lied", "Cocktail-Party-Mix", "Mehndi-Lied", "Saant-Lied", "Baraat-Lied", "Empfangslied"]};
 const GANGT={"hi": ["डांस फ़्लोर के सरदार", "जूता चुराई से जूतों के रक्षक", "मिठाइयों और नाश्ते के प्रमुख"], "de": ["Chef der Tanzfläche", "Schuhwächter (gegen Joota Chupai)", "Chef für Süßes & Snacks"]};
@@ -652,19 +629,19 @@ const PN=k=>k==="home"?T("home"):PLACES[k].n;
 
 
 /* config into page */
-$("g").textContent=CFG.groom;$("b").textContent=CFG.bride;$("ft").textContent=`${CFG.bride} & ${CFG.groom}`;
+$("g").textContent=CFG.groom;$("b").textContent=CFG.bride;$("ft").textContent=`${CFG.groom} & ${CFG.bride}`;
 const wd=new Date(CFG.baraat);
 $("heroDate").textContent=new Intl.DateTimeFormat(LOC[LANG],{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"}).format(wd);
 
 const ICON={home:`<svg viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="74" rx="38" ry="4" fill="#000" opacity=".08"/><path d="M16 38 L48 12 L80 38" fill="none" stroke="#c9a24a" stroke-width="5" stroke-linejoin="round"/><rect x="24" y="36" width="48" height="36" rx="3" fill="#f3ead2"/><path d="M40 72 V54 q8 -10 16 0 V72z" fill="#5b7a3e"/><circle cx="34" cy="46" r="4" fill="#e3c27a"/><circle cx="62" cy="46" r="4" fill="#e3c27a"/><path d="M20 36 q28 12 56 0" fill="none" stroke="#f3b3c2" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></svg>`,
  baraat:`<svg viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="74" rx="38" ry="4" fill="#000" opacity=".08"/><path d="M18 72 V36 Q48 2 78 36 V72 H66 V42 Q48 20 30 42 V72z" fill="#f3ead2" stroke="#c9a24a" stroke-width="2"/><path d="M30 72 V42 Q48 20 66 42 V72z" fill="#b8601e" opacity=".85"/><g fill="#e3c27a"><circle cx="24" cy="34" r="3"/><circle cx="34" cy="22" r="3"/><circle cx="48" cy="16" r="3"/><circle cx="62" cy="22" r="3"/><circle cx="72" cy="34" r="3"/></g></svg>`,
  reception:`<svg viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="74" rx="38" ry="4" fill="#000" opacity=".08"/><line x1="48" y1="2" x2="48" y2="16" stroke="#c9a24a" stroke-width="2"/><path d="M22 22 h52 q-4 14 -26 14 q-22 0 -26 -14z" fill="#e3c27a"/><g stroke="#c9a24a" stroke-width="2"><line x1="28" y1="34" x2="28" y2="44"/><line x1="48" y1="36" x2="48" y2="48"/><line x1="68" y1="34" x2="68" y2="44"/></g><g fill="#f3b3c2"><circle cx="28" cy="47" r="4"/><circle cx="48" cy="51" r="4"/><circle cx="68" cy="47" r="4"/></g><path d="M36 72 l6 -14 h12 l6 14z" fill="#7e57c2" opacity=".7"/></svg>`};
-const VNOTE={home:"Most of the family functions happen at Taniya's home. Come early, stay late and eat well.",baraat:"This is where we welcome the baraat for the milni, jaimala and pheras. Be there before the baraat arrives!"};
+const VNOTE={home:"Most of the family functions happen at home. Come early, stay late and eat well.",baraat:"The baraat dances to this venue for the milni, jaimala and pheras. Comfortable shoes recommended: the road is long and the dhol is loud.",reception:"An elegant evening to welcome the newlyweds."};
 const VC={home:"#5f9a3c",baraat:"#e0607e",reception:"#1f5fae"};
-const renderVenues=()=>{$("vboxes").innerHTML=["home","baraat"].map(k=>{const P=PLACES[k],evs=events.filter(e=>e.pl===k);
-  return `<article class="vbox vcard" style="--c:${VC[k]}"><div class="vtop">${ICON[k]}<h3>${P.u?`<a class="vname" href="${P.u}" target="_blank" rel="noopener">${esc(PN(k))}</a>`:`<span class="vname">${esc(PN(k))}</span>`}</h3></div>
-  ${P.addr?`<p class="vaddr">📍 ${esc(P.addr)}</p>`:""}<p class="vn">${esc(T("vnote_"+k))}</p>
-  ${P.u?`<a class="btn solid" href="${P.u}" target="_blank" rel="noopener">${T("maps")}</a>`:`<p class="soonaddr">${esc(T("addr_soon"))}</p>`}</article>`;}).join("");};renderVenues();
+const renderVenues=()=>{$("vboxes").innerHTML=["home","baraat","reception"].map(k=>{const P=PLACES[k],evs=events.filter(e=>e.pl===k);
+  return `<article class="vbox vcard" style="--c:${VC[k]}"><div class="vtop">${ICON[k]}<h3><a class="vname" href="${P.u}" target="_blank" rel="noopener">${esc(PN(k))}</a></h3></div>
+  <p class="vn">${esc(T("vnote_"+k))}</p>
+  <a class="btn solid" href="${P.u}" target="_blank" rel="noopener">${T("maps")}</a></article>`;}).join("");};renderVenues();
 
 /* personal greeting from #hash */
 const greet=()=>{const h=decodeURIComponent(location.hash.slice(1));
@@ -693,7 +670,7 @@ const conf=(x,c,d)=>`<rect class="fall" x="${x}" y="-10" width="6" height="10" r
 const splash=(dx,c,d,r,cx)=>`<circle class="spl" cx="${cx||200}" cy="124" r="${r||6}" fill="${c}" style="--dx:${dx}px;animation-delay:${d}s"/>`;
 const SCENES={
 satsang:`<rect x="-400" y="150" width="1200" height="30" fill="#f3e2b8"/>
-${diya(-20)}${diya(420)}${note(-60,"#d9a530",0)}${note(-75,"#e0607e",1)}${note(440,"#5f9a3c",2,26)}${note(455,"#1f5fae",.5)}${note(-45,"#e0607e",2.4,18)}`,
+${diya(70)}${diya(330)}${note(110,"#d9a530",0)}${note(95,"#e0607e",1)}${note(300,"#5f9a3c",2,26)}${note(315,"#1f5fae",.5)}${note(120,"#e0607e",2.4,18)}`,
 shagun:`<rect x="-400" y="152" width="1200" height="28" fill="#fbd9e0"/>
 <g transform="translate(-14 76) scale(.47)" style="transform-box:view-box"><ellipse cx="160" cy="140" rx="96" ry="20" fill="#c9952f"/><ellipse cx="160" cy="133" rx="84" ry="15" fill="#f3d27a"/>
 <g fill="#f2a33a"><circle cx="118" cy="124" r="10"/><circle cx="140" cy="122" r="10"/><circle cx="129" cy="108" r="10"/></g><g fill="#ffd28a"><circle cx="115" cy="121" r="3"/><circle cx="137" cy="119" r="3"/><circle cx="126" cy="105" r="3"/></g>
@@ -735,10 +712,8 @@ ${Array.from({length:13},(_,k)=>{const x=20+k*30,y=12+58*Math.sin(Math.PI*x/400)
 ${splash(-30,"#f6c400",0,7,70)}${splash(10,"#ffd84a",.4,6,70)}${splash(40,"#f6c400",.8,5,70)}${splash(-40,"#ffe27a",.2,7,330)}${splash(-10,"#f6c400",.6,6,330)}${splash(30,"#ffd84a",1,5,330)}
 <g transform="translate(-130 0)"><path d="M155 132 h90 q-7 30 -45 30 q-38 0 -45 -30z" fill="#b8601e"/><ellipse cx="200" cy="132" rx="45" ry="9" fill="#f6c400"/><ellipse cx="192" cy="130" rx="13" ry="3.5" fill="#ffe27a"/></g><g transform="translate(130 0)"><path d="M155 132 h90 q-7 30 -45 30 q-38 0 -45 -30z" fill="#b8601e"/><ellipse cx="200" cy="132" rx="45" ry="9" fill="#f6c400"/><ellipse cx="192" cy="130" rx="13" ry="3.5" fill="#ffe27a"/></g>`,
 baraat:`<rect x="-400" y="150" width="1200" height="30" fill="#fde0cf"/>
-${[-280,-120,40,200,360,520].map(x0=>`<path d="M${x0-80} 6 Q${x0} 52 ${x0+80} 6" fill="none" stroke="#5f9a3c" stroke-width="2"/>`+Array.from({length:7},(_,k)=>{const t=k/6,x=x0-80+160*t,y=6+46*4*t*(1-t)*.5*2*.5;return `<g transform="translate(${x.toFixed(1)} ${(6+23*4*t*(1-t)).toFixed(1)})"><circle class="sw2" r="${k%2?7:8}" fill="${k%3==1?"#e0607e":k%2?"#f6c400":"#f28c28"}" style="animation-delay:${(x0/40+k)*.12}s"/></g>`;}).join("")).join("")}
-${[-150,-95,495,550].map((x,j)=>`<g class="lad" style="animation-delay:${j*.4}s">`+`<line x1="${x}" y1="0" x2="${x}" y2="${84+(j%2)*18}" stroke="#5f9a3c" stroke-width="1.5"/>`+Array.from({length:7+(j%2)*2},(_,k)=>`<circle cx="${x}" cy="${8+k*11}" r="5.5" fill="${k%2?"#f6c400":"#f28c28"}"/>`).join("")+`<circle cx="${x}" cy="${92+(j%2)*18}" r="4" fill="#e0607e"/></g>`).join("")}
-${[-120,-60,10,60,130,200,270,340,390,450,520].map((x,k)=>`<path class="fall" style="animation-delay:${(k*.7)%3.5}s;animation-duration:${3.2+(k%4)*.5}s" transform="translate(${x} -12) rotate(${k*37})" d="M0 0 C5 -6 11 -2 7 5 C4 9 -2 7 0 0z" fill="${["#e0607e","#c2415f","#f3b3c2"][k%3]}"/>`).join("")}
-${diya(-90)}${diya(490)}${star(-40,70,"#d9a530",0)}${star(440,70,"#d9a530",.8)}
+${burst(20,40,"#e0607e",0)}${burst(380,35,"#d9a530",.6)}${burst(-40,90,"#1f5fae",1.1)}${burst(440,85,"#5f9a3c",.3)}
+
 `,
 reception:`<rect x="-400" y="152" width="1200" height="28" fill="#ece3f8"/>
 ${["#e0607e","#d9a530","#5f9a3c","#1f5fae","#8a5cc9","#e0607e","#d9a530","#1f5fae"].map((c,k)=>conf(30+k*48,c,k*.45)).join("")}
@@ -746,43 +721,36 @@ ${["#e0607e","#d9a530","#5f9a3c","#1f5fae","#8a5cc9","#e0607e","#d9a530","#1f5fa
 
 ${heart(90,"#e0607e",0)}${heart(310,"#e0607e",1)}${heart(60,"#c2415f",2)}${heart(120,"#f3b3c2",1.5)}${heart(340,"#f3b3c2",.5)}`
 };
-/* Mehndi background: toran, henna mandalas, henna bowl & cone, dholki, falling petals */
-const mandala=(x,y,r,d)=>{let p="";for(let k=0;k<12;k++){const a=k*30;p+=`<path style="transform-box:view-box" transform="rotate(${a})" d="M0 ${-r*.42} q${r*.13} ${-r*.3} 0 ${-r*.58} q${-r*.13} ${r*.28} 0 ${r*.58}z"/>`;}
-  let dots="";for(let k=0;k<24;k++){const a=k/24*Math.PI*2;dots+=`<circle cx="${(Math.cos(a)*r*1.08).toFixed(1)}" cy="${(Math.sin(a)*r*1.08).toFixed(1)}" r="1.4"/>`;}
-  return `<g transform="translate(${x} ${y})" opacity=".55"><g class="spin" style="animation-duration:${d}s"><g fill="none" stroke="#8a3b12" stroke-width="1.6">${p}<circle r="${r*.38}"/><circle r="${r*.24}"/><circle r="${r}" stroke-dasharray="3 4"/></g><g fill="#8a3b12">${dots}<circle r="3"/></g></g></g>`;};
-SCENES.mehndibg=`<rect x="-400" y="155" width="1200" height="25" fill="#dfeccf"/>
-${mandala(40,92,46,40)}${mandala(360,92,46,46)}${mandala(-80,60,34,36)}${mandala(480,60,34,42)}
-<path d="M-260 4 Q200 70 660 4" fill="none" stroke="#5f9a3c" stroke-width="2"/>
-${Array.from({length:27},(_,k)=>{const x=-250+k*34,t=(x+260)/920,y=4+66*4*t*(1-t)*.5;return `<g transform="translate(${x} ${y.toFixed(1)})">${k%3==1?`<path d="M0 4 q-6 10 0 18 q6 -8 0 -18z" fill="#3f7a35"/>`:""}<circle class="sw2" r="${k%2?7:8.5}" fill="${k%2?"#f6c400":"#f28c28"}" style="animation-delay:${k*.12}s"/><circle r="2.6" fill="#fff1bf"/></g>`;}).join("")}
-<g transform="translate(-30 0)"><path d="M0 140 h66 q-6 22 -33 22 q-27 0 -33 -22z" fill="#c2541a"/><ellipse cx="33" cy="140" rx="33" ry="7" fill="#e0b04a"/><ellipse cx="33" cy="139" rx="27" ry="5" fill="#5b3a16"/>
-<g transform="translate(46 96)"><g class="cone"><path d="M0 0 l12 -4 l18 60 l-7 3z" fill="#4a2c14"/><path d="M23 59 l7 -3 l2 10z" fill="#2b170a"/><path d="M0 0 l12 -4" stroke="#d9a530" stroke-width="3"/></g></g></g>
-<g transform="translate(395 118)"><rect x="0" y="0" width="70" height="38" rx="18" fill="#c2415f"/><rect x="10" y="0" width="50" height="38" fill="#e0607e"/><g stroke="#d9a530" stroke-width="2"><path d="M10 0 L24 38 L38 0 L52 38 L60 10"/></g><ellipse cx="2" cy="19" rx="6" ry="18" fill="#f3d9a0"/><ellipse cx="68" cy="19" rx="6" ry="18" fill="#f3d9a0"/></g>
-${[-160,-90,-20,60,140,230,300,380,450,520].map((x,k)=>`<g transform="translate(${x} 0)"><path class="fall" d="M0 0 q6 -8 12 0 q-6 8 -12 0z" fill="${["#f28c28","#f6c400","#e0607e"][k%3]}" style="animation-delay:${(k*.6)%3.5}s;animation-duration:${3.4+(k%3)*.6}s"/></g>`).join("")}
-${star(100,40,"#d9a530",.2)}${star(300,38,"#e0607e",1.1)}`;
+/* event nicknames, shown with the real name in brackets */
+const NICK={
+  satsang:{en:"Divine Beginnings",hi:"दिव्य शुभारंभ",de:"Göttlicher Auftakt"},
+  shagun:{en:"The Promise",hi:"एक वादा",de:"Das Versprechen"},
+  cocktail:{en:"Raise a Toast",hi:"जश्न की शाम",de:"Auf uns!"},
+  mehndi:{en:"Henna & Happiness",hi:"मेहंदी और मुस्कान",de:"Henna & Glück"},
+  saant:{en:"Golden Glow",hi:"सुनहरी चमक",de:"Goldener Schimmer"},
+  baraat:{en:"Forever Begins",hi:"सदा का साथ",de:"Für immer beginnt"},
+  reception:{en:"Happily Ever After",hi:"हमेशा की खुशियाँ",de:"Glücklich bis ans Ende"}};
 /* event times (24h in the data, shown per language) */
 const clk=s=>{const[H,M]=s.split(":").map(Number);if(LANG==="de")return `${H}:${String(M).padStart(2,"0")} Uhr`;
   const h12=H%12||12,mm=String(M).padStart(2,"0");if(LANG==="hi")return `${H<12?"सुबह":H<16?"दोपहर":H<19?"शाम":"रात"} ${h12}:${mm}`;return `${h12}:${mm} ${H<12?"am":"pm"}`;};
-const onw=s=>LANG==="de"?`ab ${clk(s)}`:LANG==="hi"?`${clk(s)} से`:`${clk(s)} onwards`;
-const T1=e=>e.te?`${clk(e.t)} – ${clk(e.te)}`:e.onw?onw(e.t):clk(e.t);
-const TM=(e,tba)=>!e.t?T(tba):e.t2?`${T("sehra_t")} ${clk(e.t)} · ${T("depart_t")} ${clk(e.t2)}`:T1(e);
-const TMS=e=>e.t?T1(e):T("time_tba");
+const TM=(e,tba)=>!e.t?T(tba):e.t2?`${T("sehra_t")} ${clk(e.t)} · ${T("depart_t")} ${clk(e.t2)}`:clk(e.t);
+const TMS=e=>e.t?clk(e.t):T("time_tba");
 /* celebrations accordion */
 const calLink=e=>{const a=`2027020${e.d}`.replace(/^(\d{6})0(\d\d)$/,"$1$2"),b=`202702${String(e.d+1).padStart(2,"0")}`;
   const d1=`202702${String(e.d).padStart(2,"0")}`;
-  const endT=!e.t?"":e.te?e.te.replace(":",""):`${String(Math.min(23,+e.t.slice(0,2)+3)).padStart(2,"0")}${e.t.slice(3)}`;
-  const dates=e.t?`${d1}T${e.t.replace(":","")}00/${d1}T${endT}00&ctz=Asia/Kolkata`:`${d1}/${b}`;
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.n+": "+CFG.bride+" & "+CFG.groom)}&dates=${dates}&details=${encodeURIComponent(EF(e,events.indexOf(e),"one"))}`;};
+  const dates=e.t?`${d1}T${e.t.replace(":","")}00/${d1}T${String(Math.min(23,+e.t.slice(0,2)+3)).padStart(2,"0")}${e.t.slice(3)}00&ctz=Asia/Kolkata`:`${d1}/${b}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.n+": "+CFG.groom+" & "+CFG.bride)}&dates=${dates}&details=${encodeURIComponent(EF(e,events.indexOf(e),"one"))}`;};
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("here",e.isIntersecting)),{rootMargin:"-40% 0px -45% 0px"});
 const markFirst=()=>{const s=[...document.querySelectorAll(".stop")];s.forEach(el=>el.classList.remove("fc"));const f=s.find(el=>!el.classList.contains("open"));if(f)f.classList.add("fc");};
 const renderStops=()=>{$("stops").innerHTML=events.map((e,i)=>`<article class="stop" id="ev-${i}" style="--c:${e.c}">
 <button aria-expanded="false" aria-controls="p-${i}"><div class="date"><b>${e.d}</b><span>${fmtShort(e.d)}</span></div>
-<div><h3>${esc(LANG==="hi"?e.h:e.n)}<span class="hi">${esc(LANG==="hi"?e.n:e.h)}</span></h3><p class="one">${esc(EF(e,i,"one"))}</p>
+<div><h3>${esc(NICK[e.tune]?NICK[e.tune][LANG]||NICK[e.tune].en:e.n)}<span class="real">(${esc(LANG==="hi"?e.h:e.n)})</span></h3><p class="one">${esc(EF(e,i,"one"))}</p>
 <p class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>${esc(PLACES[e.pl]?PN(e.pl):"")}</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${esc(TMS(e))}</span></p></div>
 <span class="vbtn"><span class="taphere" aria-hidden="true">${esc(T("taphere"))}</span><span class="vt" data-v="${esc(T("view"))}" data-h="${esc(T("hide"))}"></span><span class="chev" aria-hidden="true">⌄</span></span></button>
 <div class="panel" id="p-${i}" role="region"><div><div class="pin${e.noDress?" solo":""}">
-<div class="scene${e.full?" full":""}" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${SCENES[e.scene||e.tune]||""}</svg>${e.img?`<img class="sceneimg${e.img2?" l":""}" src="${e.img}" alt="">${e.img2?`<img class="sceneimg r" src="${e.img2}" alt="">`:""}`:""}</div>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet">${SCENES[e.tune]||""}</svg>${e.img?`<img class="sceneimg" src="${e.img}" alt="">`:""}</div>
 <div><p>${esc(EF(e,i,"about"))}</p>
-<dl class="facts"><dt>${T("date")}</dt><dd>${fmtLong(e.d)}</dd><dt>${T("time")}</dt><dd>${esc(TM(e,"tba"))}</dd><dt>${T("place")}</dt><dd class="placedd">${PLACES[e.pl]?`<span>${esc(PN(e.pl))}</span>${PLACES[e.pl].u?`<a class="dir" href="${PLACES[e.pl].u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z" fill="currentColor"/></svg>${T("directions")}</a>`:""}`:T("tba")}</dd></dl>
+<dl class="facts"><dt>${T("date")}</dt><dd>${fmtLong(e.d)}</dd><dt>${T("time")}</dt><dd>${esc(TM(e,"tba"))}</dd><dt>${T("place")}</dt><dd class="placedd">${PLACES[e.pl]?`<span>${esc(PN(e.pl))}</span><a class="dir" href="${PLACES[e.pl].u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z" fill="currentColor"/></svg>${T("directions")}</a>`:T("tba")}</dd></dl>
 <ul>${EF(e,i,"exp").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
 <div class="player"><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span>${T("now")} <b>${esc(e.songTitle||(e.song?((SONGT[LANG]||SONGT.en)[i]):((TNT[LANG]||[])[i]||e.tn)))}</b></span><button class="mini" data-i="${i}" type="button">${T("play")}</button></div>
 <p style="margin-top:12px"><a class="cal" href="${calLink(e)}" target="_blank" rel="noopener">${T("cal")}</a></p></div>
@@ -898,7 +866,7 @@ $("bForm").addEventListener("submit",e=>{e.preventDefault();const name=$("bName"
       .catch(()=>{st.textContent=T("sent_err");st.classList.add("bad");})
       .finally(()=>{btn.disabled=false;});}
   else{st.textContent="";}$("bBy").textContent=T("with_love")+" "+name;
-  const m=`♥ ${CFG.bride} & ${CFG.groom} ♥\n\n"${txt}"\n\n${T("with_love")} ${name}`;$("bWa").href=wa(m);$("bCopy").dataset.t=m;
+  const m=`♥ ${CFG.groom} & ${CFG.bride} ♥\n\n"${txt}"\n\n${T("with_love")} ${name}`;$("bWa").href=wa(m);$("bCopy").dataset.t=m;
   WISHES.unshift({name,text:txt,mine:true});renderWishes();
   $("bCard").classList.remove("show");void $("bCard").offsetWidth;$("bCard").classList.add("show");
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const P=$("petals"),cols=["#f3b3c2","#e07f98","#e3c27a","#a9bf86","#fffaf0"];
@@ -941,5 +909,7 @@ try{if(WISHES_URL&&/sahilwedstaniya\.de$/.test(location.hostname)&&!sessionStora
 }}catch(e){}
 }
 </script>
+<!-- Visitor counter (GoatCounter, no cookies). Your stats: https://sahilwedstaniya.goatcounter.com -->
+<script data-goatcounter="https://sahilwedstaniya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
